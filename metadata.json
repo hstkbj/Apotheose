@@ -1,0 +1,6 @@
+{
+  "name": "SpiritGrowth — L'Apothéose",
+  "description": "Plateforme officielle de gestion événementielle de SpiritGrowth : présentation, inscription des invités, QR Codes uniques, contrôle des présences et espace d'administration.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
