@@ -42,9 +42,6 @@ SQL_SSL=true
 SQL_ADMIN_USER=postgres.<ref>
 SQL_ADMIN_PASSWORD=VOTRE_MOT_DE_PASSE_DB
 
-# Google Maps (carte interactive)
-VITE_GOOGLE_MAPS_API_KEY=VOTRE_CLE_MAPS
-
 # Client Supabase
 VITE_SUPABASE_URL=https://<ref>.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=VOTRE_CLE_PUBLISHABLE
@@ -159,7 +156,7 @@ NODE_ENV=production npm start
 Le fichier `vercel.json` configure le build Vite, le routage SPA et les routes `/api/*` vers la fonction Express `api/index.ts`.
 
 1. Importez le dépôt dans Vercel avec la racine du projet comme **Root Directory**.
-2. Dans **Settings → Environment Variables**, ajoutez les paramètres de connexion PostgreSQL (`SQL_HOST`, `SQL_PORT`, `SQL_DB_NAME`, `SQL_USER`, `SQL_PASSWORD`, `SQL_SSL`), ainsi que `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` et `INITIAL_ADMIN_EMAIL`. Ajoutez `VITE_GOOGLE_MAPS_API_KEY` si la carte doit s’afficher.
+2. Dans **Settings → Environment Variables**, ajoutez les paramètres de connexion PostgreSQL (`SQL_HOST`, `SQL_PORT`, `SQL_DB_NAME`, `SQL_USER`, `SQL_PASSWORD`, `SQL_SSL`), ainsi que `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` et `INITIAL_ADMIN_EMAIL`. La carte de localisation utilise une iframe Google Maps intégrée et ne nécessite aucune clé API.
 3. Configurez l’URL de production du site dans **Supabase → Authentication → URL Configuration**. N’exposez jamais le mot de passe PostgreSQL dans une variable `VITE_*`.
 4. Lancez le déploiement. Vercel exécute `npm ci` puis `npm run build`; les requêtes `/api/*` sont traitées par Express en fonction serverless.
 5. Créez dans **Supabase → Authentication → Users** le compte correspondant à `INITIAL_ADMIN_EMAIL`, puis connectez-vous sur `/admin`.
