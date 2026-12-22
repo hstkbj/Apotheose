@@ -4,7 +4,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import express, { type Request, type Response } from 'express';
 import { and, count, desc, eq, ilike, ne, or, sql } from 'drizzle-orm';
-import { createServer as createViteServer } from 'vite';
 import { db } from './src/db/index.ts';
 import {
   attendanceLogs,
@@ -29,7 +28,8 @@ import {
 } from './src/shared/validation.ts';
 
 const PORT = Number(process.env['PORT'] || 3000);
-const isProduction = process.env['NODE_ENV'] === 'production';
+const isProduction =
+  process.env['NODE_ENV'] === 'production' || process.env['VERCEL'] === '1';
 
 function hashQrToken(token: string): string {
   return crypto.createHash('sha256').update(token).digest('hex');
@@ -1510,6 +1510,7 @@ export async function createApp() {
   // =========================================================
 
   if (!isProduction) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
