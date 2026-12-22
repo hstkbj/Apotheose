@@ -20,7 +20,11 @@ Plateforme complète de gestion événementielle pour **SpiritGrowth – L'Apoth
 
 1. Créez un projet Supabase.
 2. Exécutez le script `supabase/migrations/001_spiritgrowth_schema.sql` dans **SQL Editor** pour créer les tables, contraintes d'unicité, index et politiques RLS.
-3. Configurez vos variables d'environnement (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`) uniquement côté serveur pour la clé de service — ne l'exposez jamais côté frontend.
+3. Configurez vos variables d'environnement dans votre fichier `.env` local :
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_PUBLISHABLE_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY` (strictement côté serveur, ne jamais préfixer par `VITE_`)
+   Le client prêt à l'emploi est disponible dans `src/lib/supabase.ts` (`@supabase/supabase-js` est déjà installé).
 4. Exécutez `npx tsx src/db/seed.ts` (ou insérez les données de L'Apothéose) pour initialiser le contenu par défaut.
 
 ## Sécurité des QR Codes
