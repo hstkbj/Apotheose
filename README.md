@@ -48,13 +48,12 @@ VITE_GOOGLE_MAPS_API_KEY=VOTRE_CLE_MAPS
 # Client Supabase
 VITE_SUPABASE_URL=https://<ref>.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=VOTRE_CLE_PUBLISHABLE
-SUPABASE_SERVICE_ROLE_KEY=VOTRE_CLE_SERVICE_ROLE
 
-# Optionnel : e-mail autorisé comme premier super administrateur
+# E-mail du compte autorisé à devenir le premier super administrateur
 INITIAL_ADMIN_EMAIL=votre.email@gmail.com
 ```
 
-> **Sécurité :** Ne préfixez jamais `SQL_PASSWORD` ni `SUPABASE_SERVICE_ROLE_KEY` par `VITE_`. Ne commitez jamais votre fichier `.env`.
+> **Sécurité :** Ne préfixez jamais `SQL_PASSWORD` par `VITE_`. La clé publishable est destinée au client ; n’exposez jamais une clé `service_role`. Ne commitez jamais votre fichier `.env`.
 
 ### À propos de `SQL_PORT` et `SQL_SSL`
 - `SQL_PORT=5432` : recommandé pour les migrations (`drizzle-kit push`) et le **Session pooler** / connexion directe.
@@ -147,7 +146,20 @@ NODE_ENV=production npm start
 
 ## 7. Premier administrateur
 
-1. Accédez à `/admin`.
-2. Connectez-vous avec Google (ou avec l'e-mail défini dans `INITIAL_ADMIN_EMAIL`).
-3. Le tout premier compte enregistré dans une table `profiles` vide obtient automatiquement le rôle **`super_admin`**.
-4. Ajoutez ensuite les autres administrateurs et agents de contrôle (`staff`) depuis **Administration → Paramètres & Accès**.
+1. Renseignez `INITIAL_ADMIN_EMAIL` avec l’adresse du compte administrateur autorisé.
+2. Dans Supabase, ouvrez **Authentication → Users → Add user** et créez ce compte avec un e-mail et un mot de passe. L’application ne propose pas d’inscription publique.
+3. Vérifiez que le fournisseur **Email** est activé et que l’adresse est confirmée.
+4. Accédez à `/admin` et connectez-vous avec ce compte. Seule l’adresse configurée dans `INITIAL_ADMIN_EMAIL` peut créer le premier profil **`super_admin`**.
+5. Ajoutez ensuite les autres administrateurs et agents de contrôle (`staff`) depuis **Administration → Paramètres & Accès**.
+
+---
+
+## 8. Déploiement sur Vercel
+
+Le fichier `vercel.json` configure le build Vite, le routage SPA et les routes `/api/*` vers la fonction Express `api/index.ts`.
+
+1. Importez le dépôt dans Vercel avec la racine du projet comme **Root Directory**.
+2. Dans **Settings → Environment Variables**, ajoutez les paramètres de connexion PostgreSQL (`SQL_HOST`, `SQL_PORT`, `SQL_DB_NAME`, `SQL_USER`, `SQL_PASSWORD`, `SQL_SSL`), ainsi que `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` et `INITIAL_ADMIN_EMAIL`. Ajoutez `VITE_GOOGLE_MAPS_API_KEY` si la carte doit s’afficher.
+3. Configurez l’URL de production du site dans **Supabase → Authentication → URL Configuration**. N’exposez jamais le mot de passe PostgreSQL dans une variable `VITE_*`.
+4. Lancez le déploiement. Vercel exécute `npm ci` puis `npm run build`; les requêtes `/api/*` sont traitées par Express en fonction serverless.
+5. Créez dans **Supabase → Authentication → Users** le compte correspondant à `INITIAL_ADMIN_EMAIL`, puis connectez-vous sur `/admin`.

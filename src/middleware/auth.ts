@@ -1,9 +1,8 @@
 import type { Request, Response, NextFunction } from 'express';
-import type { DecodedIdToken } from 'firebase-admin/auth';
-import { count, eq } from 'drizzle-orm';
-import { adminAuth } from '../lib/firebase-admin.ts';
+import { eq } from 'drizzle-orm';
 import { db } from '../db/index.ts';
 import { profiles } from '../db/schema.ts';
+import { supabaseAuth } from '../lib/supabase-server.ts';
 
 export type AdminRole = 'super_admin' | 'admin' | 'staff';
 
@@ -17,7 +16,11 @@ export interface AuthorizedProfile {
 }
 
 export interface AuthRequest extends Request {
-  user?: DecodedIdToken;
+  user?: {
+    uid: string;
+    email?: string;
+    name?: string;
+  };
   profile?: AuthorizedProfile;
 }
 
@@ -49,12 +52,43 @@ export const requireAuth = async (
     return;
   }
 
+  if (!supabaseAuth) {
+    console.error('Supabase authentication is not configured.');
+    res.status(503).json({ error: 'Authentification Supabase non configurée.' });
+    return;
+  }
+
   try {
-    req.user = await adminAuth.verifyIdToken(token);
+    const { data, error } = await supabaseAuth.auth.getUser(token);
+    if (error || !data.user) {
+      console.error('Supabase token verification failed:', error?.code || 'user-not-found');
+      res.status(error?.name === 'AuthRetryableFetchError' ? 503 : 401).json({
+        error:
+          error?.name === 'AuthRetryableFetchError'
+            ? 'Service d’authentification temporairement indisponible.'
+            : 'Session expirée ou invalide. Veuillez vous reconnecter.',
+      });
+      return;
+    }
+
+    const metadataName =
+      data.user.user_metadata['full_name'] || data.user.user_metadata['name'];
+    req.user = {
+      uid: data.user.id,
+      email: data.user.email,
+      name: typeof metadataName === 'string' ? metadataName : undefined,
+    };
     next();
   } catch (error) {
-    console.error('Error verifying Firebase ID token:', error);
-    res.status(401).json({ error: 'Session expirée ou invalide. Veuillez vous reconnecter.' });
+    const code =
+      error &&
+      typeof error === 'object' &&
+      'code' in error &&
+      typeof error.code === 'string'
+        ? error.code
+        : 'unknown';
+    console.error('Supabase token verification failed:', code);
+    res.status(503).json({ error: 'Impossible de vérifier la session auprès de Supabase.' });
   }
 };
 
@@ -78,11 +112,9 @@ export const requireProfile = (minRole: AdminRole = 'staff') => {
         .limit(1);
 
       if (!existing) {
-        const [{ total }] = await db.select({ total: count() }).from(profiles);
         const configuredAdmin = process.env['INITIAL_ADMIN_EMAIL']?.trim().toLowerCase();
 
-        // Atomic bootstrap: only the very first account (or configured INITIAL_ADMIN_EMAIL) can claim super_admin
-        if (total === 0 || (configuredAdmin && configuredAdmin === emailNormalized)) {
+        if (configuredAdmin && configuredAdmin === emailNormalized) {
           const [created] = await db
             .insert(profiles)
             .values({

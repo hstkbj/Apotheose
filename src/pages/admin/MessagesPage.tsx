@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Search, CheckCircle2, Trash2, RotateCcw } from 'lucide-react';
 import { AdminLayout } from '../../components/AdminLayout.tsx';
-import { authFetch } from '../../lib/firebase.ts';
+import { authFetch } from '../../lib/supabase.ts';
 import type { ContactMessageRow } from '../../lib/types.ts';
 import { confirmAction, formatDateTime, toastError, toastSuccess } from '../../lib/format.ts';
 

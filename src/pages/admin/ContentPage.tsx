@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Save, Upload, Plus, X } from 'lucide-react';
 import { AdminLayout } from '../../components/AdminLayout.tsx';
-import { authFetch } from '../../lib/firebase.ts';
+import { authFetch } from '../../lib/supabase.ts';
 import type { SiteContentSettings } from '../../lib/types.ts';
 import { toastError, toastSuccess } from '../../lib/format.ts';
 

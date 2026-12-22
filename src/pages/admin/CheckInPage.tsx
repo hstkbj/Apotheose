@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { AdminLayout } from '../../components/AdminLayout.tsx';
 import { QrPassCard } from '../../components/QrPassCard.tsx';
-import { authFetch } from '../../lib/firebase.ts';
+import { authFetch } from '../../lib/supabase.ts';
 import { parseScannedQr } from '../../shared/vcard.ts';
 import type { AdminGuestRow, PublicEvent } from '../../lib/types.ts';
 import {

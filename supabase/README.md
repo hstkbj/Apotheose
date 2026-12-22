@@ -6,15 +6,15 @@ Plateforme complète de gestion événementielle pour **SpiritGrowth – L'Apoth
 
 - **Frontend** : React 19, TypeScript, Tailwind CSS v4, React Router, React Hook Form, Zod, Recharts, Lucide React, `qrcode`, `@zxing/browser`, SweetAlert2.
 - **Backend** : Express (`server.ts`) avec validation Zod côté serveur, requêtes PostgreSQL paramétrées via Drizzle ORM et hachage SHA-256 des jetons QR.
-- **Base de données** : PostgreSQL hébergé (Cloud SQL provisionné dans AI Studio).
-- **Authentification** : Vérification serveur des jetons ID Firebase Auth (`Authorization: Bearer`) + contrôle des rôles (`super_admin`, `admin`, `staff`) dans la table `profiles`.
+- **Base de données** : PostgreSQL hébergé sur Supabase.
+- **Authentification** : Supabase Auth par e-mail/mot de passe ; vérification serveur du jeton d’accès (`Authorization: Bearer`) et contrôle des rôles (`super_admin`, `admin`, `staff`) dans `profiles`.
 
 ## Création sécurisée du premier administrateur
 
-1. Ouvrez `/admin` et cliquez sur **Se connecter avec Google**.
-2. Lors de la toute première connexion (lorsque la table `profiles` est vide), ce compte reçoit automatiquement le rôle **`super_admin`**.
-3. Vous pouvez également définir la variable d'environnement `INITIAL_ADMIN_EMAIL` pour désigner explicitement l'adresse autorisée.
-4. Une fois le premier administrateur créé, aucune inscription publique n'est autorisée : ajoutez vos administrateurs et agents de contrôle (`staff`) depuis **Administration → Paramètres & Accès**.
+1. Définissez `INITIAL_ADMIN_EMAIL` avec l'adresse e-mail de l'administrateur.
+2. Dans Supabase, ouvrez **Authentication → Users → Add user** et créez ce compte avec un mot de passe.
+3. Connectez-vous sur `/admin`. Seule l'adresse configurée dans `INITIAL_ADMIN_EMAIL` peut créer le premier profil **`super_admin`**.
+4. Aucune inscription publique n'est proposée : ajoutez ensuite les autres administrateurs et agents (`staff`) depuis **Administration → Paramètres & Accès**.
 
 ## Déploiement ou migration vers Supabase (optionnel)
 
@@ -23,9 +23,8 @@ Plateforme complète de gestion événementielle pour **SpiritGrowth – L'Apoth
 3. Configurez vos variables d'environnement dans votre fichier `.env` local :
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_PUBLISHABLE_KEY`
-   - `SUPABASE_SERVICE_ROLE_KEY` (strictement côté serveur, ne jamais préfixer par `VITE_`)
-   Le client prêt à l'emploi est disponible dans `src/lib/supabase.ts` (`@supabase/supabase-js` est déjà installé).
-4. Exécutez `npx tsx src/db/seed.ts` (ou insérez les données de L'Apothéose) pour initialiser le contenu par défaut.
+   Le client Supabase et la connexion e-mail/mot de passe sont disponibles dans `src/lib/supabase.ts`. La vérification serveur du jeton utilise la clé publishable ; aucune clé `service_role` n'est requise.
+4. Exécutez `npm run db:seed` (ou insérez les données de L'Apothéose) pour initialiser le contenu par défaut.
 
 ## Sécurité des QR Codes
 

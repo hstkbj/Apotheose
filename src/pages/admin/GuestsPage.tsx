@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { AdminLayout } from '../../components/AdminLayout.tsx';
 import { QrPassCard } from '../../components/QrPassCard.tsx';
-import { authFetch } from '../../lib/firebase.ts';
+import { authFetch } from '../../lib/supabase.ts';
 import { useAuth } from '../../context/AuthContext.tsx';
 import type { AdminGuestRow, AttendanceLogRow, PublicEvent } from '../../lib/types.ts';
 import {

@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { eq } from 'drizzle-orm';
 import { db } from './index.ts';
 import { events, siteSettings } from './schema.ts';
@@ -111,8 +112,7 @@ export async function ensureInitialData() {
 
 // Allow running directly via `tsx src/db/seed.ts`
 if (process.argv[1] && process.argv[1].includes('seed.ts')) {
-  import('dotenv/config')
-    .then(() => ensureInitialData())
+  ensureInitialData()
     .then(() => {
       console.log('Seed initial SpiritGrowth terminé.');
       process.exit(0);

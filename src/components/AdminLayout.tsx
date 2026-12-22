@@ -37,8 +37,10 @@ const NAV_ITEMS = [
 const ROLE_WEIGHT: Record<string, number> = { staff: 1, admin: 2, super_admin: 3 };
 
 export function AdminLayout({ title, children, actions }: AdminLayoutProps) {
-  const { firebaseUser, profile, loading, authError, signIn, signOut } = useAuth();
+  const { user, profile, loading, authError, signIn, signOut } = useAuth();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const location = useLocation();
 
   if (loading) {
@@ -50,7 +52,7 @@ export function AdminLayout({ title, children, actions }: AdminLayoutProps) {
     );
   }
 
-  if (!firebaseUser || !profile) {
+  if (!user || !profile) {
     return (
       <div className="min-h-screen bg-[#101827] text-[#F4EEDF] flex flex-col items-center justify-center px-5 py-12">
         <div className="w-full max-w-md border border-[#D8B66E]/25 bg-[#182438] rounded-xl p-8 space-y-6">
@@ -60,8 +62,8 @@ export function AdminLayout({ title, children, actions }: AdminLayoutProps) {
               Administration SpiritGrowth
             </h1>
             <p className="text-sm text-[#A5B0C0] leading-relaxed">
-              Espace réservé aux administrateurs et agents de contrôle autorisés. Aucune
-              inscription publique n’est ouverte.
+              Connectez-vous avec un compte e-mail et mot de passe créé dans Supabase
+              Authentication. Aucune inscription publique n’est ouverte.
             </p>
           </div>
 
@@ -75,10 +77,10 @@ export function AdminLayout({ title, children, actions }: AdminLayoutProps) {
             </div>
           )}
 
-          {firebaseUser && !profile ? (
+          {user && !profile ? (
             <div className="space-y-3">
               <p className="text-xs text-center text-[#A5B0C0]">
-                Connecté en tant que <span className="text-[#F4EEDF]">{firebaseUser.email}</span>
+                Connecté en tant que <span className="text-[#F4EEDF]">{user.email}</span>
               </p>
               <button
                 type="button"
@@ -89,19 +91,44 @@ export function AdminLayout({ title, children, actions }: AdminLayoutProps) {
               </button>
             </div>
           ) : (
-            <button
-              type="button"
-              onClick={() => void signIn()}
-              className="w-full inline-flex items-center justify-center gap-3 px-5 py-3.5 rounded-lg bg-[#D8B66E] text-[#101827] text-sm font-semibold hover:bg-[#F0D9A3] transition-colors"
+            <form
+              className="space-y-4"
+              onSubmit={(event) => {
+                event.preventDefault();
+                void signIn(email, password);
+              }}
             >
-              <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  fill="currentColor"
-                  d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"
+              <label className="block space-y-1.5">
+                <span className="text-sm text-[#F4EEDF]">Adresse e-mail</span>
+                <input
+                  type="email"
+                  name="email"
+                  autoComplete="username"
+                  required
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  className="w-full rounded-lg border border-[#D8B66E]/25 bg-[#101827] px-3 py-2.5 text-sm text-[#F4EEDF] outline-none focus:border-[#D8B66E]"
                 />
-              </svg>
-              <span>Se connecter avec Google</span>
-            </button>
+              </label>
+              <label className="block space-y-1.5">
+                <span className="text-sm text-[#F4EEDF]">Mot de passe</span>
+                <input
+                  type="password"
+                  name="password"
+                  autoComplete="current-password"
+                  required
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  className="w-full rounded-lg border border-[#D8B66E]/25 bg-[#101827] px-3 py-2.5 text-sm text-[#F4EEDF] outline-none focus:border-[#D8B66E]"
+                />
+              </label>
+              <button
+                type="submit"
+                className="w-full px-5 py-3.5 rounded-lg bg-[#D8B66E] text-[#101827] text-sm font-semibold hover:bg-[#F0D9A3] transition-colors"
+              >
+                Se connecter
+              </button>
+            </form>
           )}
 
           <div className="pt-4 border-t border-[#D8B66E]/15 text-center">

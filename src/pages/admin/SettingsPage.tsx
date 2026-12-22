@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { UserPlus, Trash2 } from 'lucide-react';
 import { AdminLayout } from '../../components/AdminLayout.tsx';
-import { authFetch } from '../../lib/firebase.ts';
+import { authFetch } from '../../lib/supabase.ts';
 import { useAuth } from '../../context/AuthContext.tsx';
 import type { AdminProfile, AdminRole } from '../../lib/types.ts';
 import { confirmAction, getRoleLabel, toastError, toastSuccess } from '../../lib/format.ts';

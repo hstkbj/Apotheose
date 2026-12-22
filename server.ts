@@ -1,7 +1,7 @@
+import 'dotenv/config';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import dotenv from 'dotenv';
 import express, { type Request, type Response } from 'express';
 import { and, count, desc, eq, ilike, ne, or, sql } from 'drizzle-orm';
 import { createServer as createViteServer } from 'vite';
@@ -27,8 +27,6 @@ import {
   updateGuestStatusSchema,
   type SiteContentSettings,
 } from './src/shared/validation.ts';
-
-dotenv.config();
 
 const PORT = Number(process.env['PORT'] || 3000);
 const isProduction = process.env['NODE_ENV'] === 'production';
@@ -99,7 +97,7 @@ function sanitizeGuestForAdmin(g: typeof guests.$inferSelect) {
   };
 }
 
-async function createApp() {
+export async function createApp() {
   const app = express();
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '5mb' }));
@@ -1517,7 +1515,7 @@ async function createApp() {
       appType: 'spa',
     });
     app.use(vite.middlewares);
-  } else {
+  } else if (process.env['VERCEL'] !== '1') {
     const distPath = path.resolve(process.cwd(), 'dist');
     app.use(express.static(distPath));
     app.get('*', (_req: Request, res: Response) => {
@@ -1530,12 +1528,18 @@ async function createApp() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`SpiritGrowth server listening on http://0.0.0.0:${PORT}`);
-  });
+  return app;
 }
 
-createApp().catch((err) => {
-  console.error('Fatal server startup error:', err);
-  process.exit(1);
-});
+if (process.env['VERCEL'] !== '1') {
+  createApp()
+    .then((app) => {
+      app.listen(PORT, '0.0.0.0', () => {
+        console.log(`SpiritGrowth server listening on http://0.0.0.0:${PORT}`);
+      });
+    })
+    .catch((err) => {
+      console.error('Fatal server startup error:', err);
+      process.exit(1);
+    });
+}

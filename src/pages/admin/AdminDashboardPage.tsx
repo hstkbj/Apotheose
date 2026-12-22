@@ -14,7 +14,7 @@ import {
 } from 'recharts';
 import { QrCode, UserPlus, CalendarPlus, Users, RefreshCw } from 'lucide-react';
 import { AdminLayout } from '../../components/AdminLayout.tsx';
-import { authFetch } from '../../lib/firebase.ts';
+import { authFetch } from '../../lib/supabase.ts';
 import { formatDateTime, getStatusLabel } from '../../lib/format.ts';
 import { useAuth } from '../../context/AuthContext.tsx';
 
