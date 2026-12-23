@@ -9,8 +9,10 @@ import { formatDateTime, formatEventDate, formatStartTime } from '../lib/format.
 export function ConfirmationPage() {
   const { token } = useParams<{ token: string }>();
   const location = useLocation();
-  const stateConfirmation = (location.state as { confirmation?: GuestConfirmation } | null)
-    ?.confirmation;
+  const routeState = location.state as
+    | { confirmation?: GuestConfirmation; emailSent?: boolean }
+    | null;
+  const stateConfirmation = routeState?.confirmation;
 
   const [confirmation, setConfirmation] = useState<GuestConfirmation | null>(
     stateConfirmation && stateConfirmation.token === token ? stateConfirmation : null,
@@ -49,7 +51,7 @@ export function ConfirmationPage() {
     return (
       <div className="mx-auto max-w-lg px-5 py-24 text-center space-y-4">
         <div className="w-10 h-10 mx-auto border-2 border-[#D8B66E] border-t-transparent rounded-full animate-spin" />
-        <p className="text-sm text-[#A5B0C0]">Chargement de votre billet personnel...</p>
+        <p className="text-sm text-[#BCB09A]">Chargement de votre billet personnel...</p>
       </div>
     );
   }
@@ -61,15 +63,15 @@ export function ConfirmationPage() {
         <h1 className="font-display text-3xl font-semibold text-[#F4EEDF]">
           Billet introuvable
         </h1>
-        <p className="text-sm text-[#A5B0C0]">{error || 'Ce lien ne correspond à aucune inscription.'}</p>
+        <p className="text-sm text-[#BCB09A]">{error || 'Ce lien ne correspond à aucune inscription.'}</p>
         <div className="flex items-center justify-center gap-4 pt-2">
           <Link
             to="/inscription"
-            className="px-5 py-2.5 rounded-lg bg-[#D8B66E] text-[#101827] text-sm font-semibold"
+            className="px-5 py-2.5 rounded-lg bg-[#D8B66E] text-[#17130C] text-sm font-semibold"
           >
             S’inscrire
           </Link>
-          <Link to="/" className="text-sm text-[#A5B0C0] hover:text-[#F4EEDF]">
+          <Link to="/" className="text-sm text-[#BCB09A] hover:text-[#F4EEDF]">
             Accueil
           </Link>
         </div>
@@ -81,7 +83,7 @@ export function ConfirmationPage() {
     <div className="mx-auto max-w-3xl px-5 sm:px-8 py-12 sm:py-16">
       <Link
         to="/"
-        className="inline-flex items-center gap-2 text-sm text-[#A5B0C0] hover:text-[#F4EEDF] mb-8"
+        className="inline-flex items-center gap-2 text-sm text-[#BCB09A] hover:text-[#F4EEDF] mb-8"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Retour à l’accueil</span>
@@ -92,11 +94,21 @@ export function ConfirmationPage() {
         <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[#F4EEDF]">
           Inscription confirmée
         </h1>
-        <p className="text-sm sm:text-base text-[#A5B0C0] max-w-xl mx-auto">
+        <p className="text-sm sm:text-base text-[#BCB09A] max-w-xl mx-auto">
           Merci {confirmation.firstName}. Présentez ce QR Code personnel à l’entrée lors de votre
           arrivée le {formatEventDate(confirmation.event.eventDate)} à{' '}
           {formatStartTime(confirmation.event.startTime)}.
         </p>
+        {routeState?.emailSent === true && (
+          <p className="text-sm text-[#F0D9A3]">
+            Votre QR Code vient aussi de vous être envoyé par e-mail (pensez à vérifier les spams).
+          </p>
+        )}
+        {routeState?.emailSent === false && (
+          <p className="text-sm text-amber-300">
+            L’e-mail n’a pas pu être envoyé : téléchargez votre QR Code ci-dessous et conservez-le.
+          </p>
+        )}
         {confirmation.attendanceStatus === 'present' && confirmation.checkedInAt && (
           <p className="text-sm text-emerald-300 font-medium">
             Présence validée le {formatDateTime(confirmation.checkedInAt)}
@@ -117,13 +129,13 @@ export function ConfirmationPage() {
       />
 
       {confirmation.event.directions && confirmation.event.directions.length > 0 && (
-        <div className="mt-8 border border-[#D8B66E]/20 bg-[#141E30] rounded-xl p-6 space-y-5">
+        <div className="mt-8 border border-[#D8B66E]/20 bg-[#1D170F] rounded-xl p-6 space-y-5">
           <div className="space-y-3">
             <p className="text-sm font-semibold text-[#F0D9A3] flex items-center gap-2">
               <MapPin className="w-4 h-4 text-[#D8B66E]" />
               <span>Indications d’accès — {confirmation.event.venue}</span>
             </p>
-            <ol className="space-y-2 text-sm text-[#A5B0C0]">
+            <ol className="space-y-2 text-sm text-[#BCB09A]">
               {confirmation.event.directions.map((step, i) => (
                 <li key={i} className="flex gap-2.5">
                   <span className="font-mono text-xs text-[#D8B66E] mt-0.5 shrink-0">0{i + 1}.</span>

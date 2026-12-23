@@ -64,7 +64,7 @@ export function RegisterPage({ events }: RegisterPageProps) {
         return;
       }
       navigate(`/confirmation/${data.confirmation.token}`, {
-        state: { confirmation: data.confirmation },
+        state: { confirmation: data.confirmation, emailSent: data.emailSent },
       });
     } catch {
       setServerError('Erreur de connexion au serveur. Veuillez réessayer.');
@@ -77,7 +77,7 @@ export function RegisterPage({ events }: RegisterPageProps) {
         <h1 className="font-display text-4xl font-semibold text-[#F4EEDF]">
           Inscriptions momentanément fermées
         </h1>
-        <p className="text-sm text-[#A5B0C0]">
+        <p className="text-sm text-[#BCB09A]">
           Aucun événement n’est actuellement ouvert aux inscriptions.
         </p>
         <Link to="/" className="inline-flex items-center gap-2 text-sm text-[#D8B66E]">
@@ -92,7 +92,7 @@ export function RegisterPage({ events }: RegisterPageProps) {
     <div className="mx-auto max-w-5xl px-5 sm:px-8 py-12 sm:py-16">
       <Link
         to="/"
-        className="inline-flex items-center gap-2 text-sm text-[#A5B0C0] hover:text-[#F4EEDF] transition-colors mb-8"
+        className="inline-flex items-center gap-2 text-sm text-[#BCB09A] hover:text-[#F4EEDF] transition-colors mb-8"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Retour à l’accueil</span>
@@ -108,21 +108,21 @@ export function RegisterPage({ events }: RegisterPageProps) {
             <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[#F4EEDF] leading-tight">
               Réservez votre accès
             </h1>
-            <p className="mt-4 text-sm text-[#A5B0C0] leading-relaxed">
+            <p className="mt-4 text-sm text-[#BCB09A] leading-relaxed">
               Remplissez le formulaire ci-contre pour obtenir immédiatement votre QR Code personnel
               d’entrée. Aucun compte n’est nécessaire.
             </p>
           </div>
 
           {selectedEvent && (
-            <div className="border border-[#D8B66E]/25 bg-[#182438] rounded-xl p-6 space-y-4">
+            <div className="border border-[#D8B66E]/25 bg-[#241D12] rounded-xl p-6 space-y-4">
               <div>
                 <p className="font-display text-2xl font-semibold text-[#F4EEDF]">
                   {selectedEvent.title}
                 </p>
                 <p className="text-sm text-[#F0D9A3] italic">{selectedEvent.theme}</p>
               </div>
-              <div className="space-y-2.5 pt-3 border-t border-[#D8B66E]/15 text-sm text-[#A5B0C0]">
+              <div className="space-y-2.5 pt-3 border-t border-[#D8B66E]/15 text-sm text-[#BCB09A]">
                 <p className="flex items-center gap-2.5">
                   <Calendar className="w-4 h-4 text-[#D8B66E] shrink-0" />
                   <span>
@@ -135,7 +135,7 @@ export function RegisterPage({ events }: RegisterPageProps) {
                   <span>{selectedEvent.venue}</span>
                 </p>
               </div>
-              <div className="pt-3 border-t border-[#D8B66E]/15 flex items-start gap-2.5 text-xs text-[#A5B0C0]">
+              <div className="pt-3 border-t border-[#D8B66E]/15 flex items-start gap-2.5 text-xs text-[#BCB09A]">
                 <ShieldCheck className="w-4 h-4 text-[#D8B66E] mt-0.5 shrink-0" />
                 <span>
                   Votre QR Code est unique et ne contient aucune donnée personnelle lisible en
@@ -150,7 +150,7 @@ export function RegisterPage({ events }: RegisterPageProps) {
         <div className="lg:col-span-7">
           <form
             onSubmit={handleSubmit(onSubmit)}
-            className="border border-[#D8B66E]/25 bg-[#182438] rounded-xl p-6 sm:p-8 space-y-5"
+            className="border border-[#D8B66E]/25 bg-[#241D12] rounded-xl p-6 sm:p-8 space-y-5"
             noValidate
           >
             {events.length > 1 && (
@@ -164,7 +164,7 @@ export function RegisterPage({ events }: RegisterPageProps) {
                 <select
                   id="reg-event"
                   {...register('eventId')}
-                  className="w-full rounded-lg bg-[#101827] border border-[#A5B0C0]/25 px-3.5 py-2.5 text-sm text-[#F4EEDF] focus:border-[#D8B66E] focus:outline-none"
+                  className="w-full rounded-lg bg-[#17130C] border border-[#BCB09A]/25 px-3.5 py-2.5 text-sm text-[#F4EEDF] focus:border-[#D8B66E] focus:outline-none"
                 >
                   {events.map((ev) => (
                     <option key={ev.id} value={ev.id}>
@@ -192,7 +192,7 @@ export function RegisterPage({ events }: RegisterPageProps) {
                   autoComplete="family-name"
                   {...register('lastName')}
                   placeholder="Ex. Mensah"
-                  className="w-full rounded-lg bg-[#101827] border border-[#A5B0C0]/25 px-3.5 py-3 text-sm text-[#F4EEDF] placeholder-[#A5B0C0]/50 focus:border-[#D8B66E] focus:outline-none"
+                  className="w-full rounded-lg bg-[#17130C] border border-[#BCB09A]/25 px-3.5 py-3 text-sm text-[#F4EEDF] placeholder-[#BCB09A]/50 focus:border-[#D8B66E] focus:outline-none"
                 />
                 {errors.lastName && (
                   <p className="mt-1 text-xs text-rose-400">{errors.lastName.message}</p>
@@ -212,7 +212,7 @@ export function RegisterPage({ events }: RegisterPageProps) {
                   autoComplete="given-name"
                   {...register('firstName')}
                   placeholder="Ex. Rachel"
-                  className="w-full rounded-lg bg-[#101827] border border-[#A5B0C0]/25 px-3.5 py-3 text-sm text-[#F4EEDF] placeholder-[#A5B0C0]/50 focus:border-[#D8B66E] focus:outline-none"
+                  className="w-full rounded-lg bg-[#17130C] border border-[#BCB09A]/25 px-3.5 py-3 text-sm text-[#F4EEDF] placeholder-[#BCB09A]/50 focus:border-[#D8B66E] focus:outline-none"
                 />
                 {errors.firstName && (
                   <p className="mt-1 text-xs text-rose-400">{errors.firstName.message}</p>
@@ -233,12 +233,12 @@ export function RegisterPage({ events }: RegisterPageProps) {
                 autoComplete="tel"
                 {...register('phone')}
                 placeholder="Ex. 0159031452"
-                className="w-full rounded-lg bg-[#101827] border border-[#A5B0C0]/25 px-3.5 py-3 text-sm text-[#F4EEDF] placeholder-[#A5B0C0]/50 focus:border-[#D8B66E] focus:outline-none tabular-nums"
+                className="w-full rounded-lg bg-[#17130C] border border-[#BCB09A]/25 px-3.5 py-3 text-sm text-[#F4EEDF] placeholder-[#BCB09A]/50 focus:border-[#D8B66E] focus:outline-none tabular-nums"
               />
               {errors.phone && (
                 <p className="mt-1 text-xs text-rose-400">{errors.phone.message}</p>
               )}
-              <p className="mt-1.5 text-xs text-[#A5B0C0]">
+              <p className="mt-1.5 text-xs text-[#BCB09A]">
                 Utilisé pour éviter les doublons et faciliter votre accueil.
               </p>
             </div>
@@ -248,7 +248,7 @@ export function RegisterPage({ events }: RegisterPageProps) {
                 htmlFor="reg-email"
                 className="block text-xs font-medium text-[#F0D9A3] mb-1.5"
               >
-                Adresse e-mail (facultatif)
+                Adresse e-mail *
               </label>
               <input
                 id="reg-email"
@@ -256,11 +256,12 @@ export function RegisterPage({ events }: RegisterPageProps) {
                 autoComplete="email"
                 {...register('email')}
                 placeholder="nom@exemple.com"
-                className="w-full rounded-lg bg-[#101827] border border-[#A5B0C0]/25 px-3.5 py-3 text-sm text-[#F4EEDF] placeholder-[#A5B0C0]/50 focus:border-[#D8B66E] focus:outline-none"
+                className="w-full rounded-lg bg-[#17130C] border border-[#BCB09A]/25 px-3.5 py-3 text-sm text-[#F4EEDF] placeholder-[#BCB09A]/50 focus:border-[#D8B66E] focus:outline-none"
               />
               {errors.email && (
                 <p className="mt-1 text-xs text-rose-400">{errors.email.message}</p>
               )}
+              <p className="mt-1.5 text-xs text-[#BCB09A]">Votre QR Code vous sera envoyé à cette adresse.</p>
             </div>
 
             <div className="pt-1">
@@ -268,9 +269,9 @@ export function RegisterPage({ events }: RegisterPageProps) {
                 <input
                   type="checkbox"
                   {...register('consentAccepted')}
-                  className="mt-1 w-4 h-4 rounded border-[#A5B0C0]/40 bg-[#101827] accent-[#D8B66E]"
+                  className="mt-1 w-4 h-4 rounded border-[#BCB09A]/40 bg-[#17130C] accent-[#D8B66E]"
                 />
-                <span className="text-xs sm:text-sm text-[#A5B0C0] leading-relaxed">
+                <span className="text-xs sm:text-sm text-[#BCB09A] leading-relaxed">
                   J’accepte que mes informations soient utilisées par l’équipe SpiritGrowth
                   exclusivement dans le cadre de la gestion et de l’accueil de cet événement. *
                 </span>
@@ -293,7 +294,7 @@ export function RegisterPage({ events }: RegisterPageProps) {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-[#D8B66E] text-[#101827] text-sm sm:text-base font-semibold hover:bg-[#F0D9A3] disabled:opacity-60 transition-colors"
+              className="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-[#D8B66E] text-[#17130C] text-sm sm:text-base font-semibold hover:bg-[#F0D9A3] disabled:opacity-60 transition-colors"
             >
               {isSubmitting ? 'Validation et génération du QR Code...' : 'Confirmer mon inscription'}
             </button>

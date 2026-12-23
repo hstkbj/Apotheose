@@ -11,9 +11,8 @@ interface PublicLayoutProps {
 
 const NAV_LINKS = [
   { label: 'Accueil', to: '/#accueil' },
-  { label: "L'événement", to: '/#evenement' },
-  { label: 'Programme', to: '/#programme' },
-  { label: 'Localisation', to: '/#localisation' },
+  { label: 'Le thème', to: '/#evenement' },
+  { label: 'Le lieu', to: '/#localisation' },
   { label: 'Contact', to: '/#contact' },
 ];
 
@@ -33,8 +32,8 @@ export function PublicLayout({ content, children }: PublicLayoutProps) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#101827] text-[#F4EEDF]">
-      <header className="sticky top-0 z-40 border-b border-[#D8B66E]/15 bg-[#101827]/90 backdrop-blur-md">
+    <div className="min-h-screen flex flex-col bg-[#17130C] text-[#F4EEDF]">
+      <header className="sticky top-0 z-40 border-b border-[#D8B66E]/15 bg-[#17130C]/90 backdrop-blur-md">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-8">
           {/* Zone 1: Brand mark and wordmark */}
           <Link
@@ -49,7 +48,7 @@ export function PublicLayout({ content, children }: PublicLayoutProps) {
           {/* Zone 2: Clean single-line text links */}
           <nav
             aria-label="Navigation principale"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#A5B0C0]"
+            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#BCB09A]"
           >
             {NAV_LINKS.map((item) => (
               <a
@@ -72,7 +71,7 @@ export function PublicLayout({ content, children }: PublicLayoutProps) {
           <div className="flex items-center gap-3 shrink-0">
             <Link
               to="/inscription"
-              className="hidden sm:inline-flex items-center justify-center px-5 py-2 rounded-lg bg-[#D8B66E] text-[#101827] text-sm font-semibold hover:bg-[#F0D9A3] transition-colors whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex items-center justify-center px-5 py-2 rounded-lg bg-[#D8B66E] text-[#17130C] text-sm font-semibold hover:bg-[#F0D9A3] transition-colors whitespace-nowrap shrink-0"
             >
               S’inscrire
             </Link>
@@ -80,7 +79,7 @@ export function PublicLayout({ content, children }: PublicLayoutProps) {
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#D8B66E]/25 text-[#F4EEDF] hover:bg-[#182438] transition-colors"
+              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#D8B66E]/25 text-[#F4EEDF] hover:bg-[#241D12] transition-colors"
             >
               {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -88,7 +87,7 @@ export function PublicLayout({ content, children }: PublicLayoutProps) {
         </div>
 
         {menuOpen && (
-          <div className="md:hidden border-t border-[#D8B66E]/15 bg-[#101827] px-5 py-5 space-y-2">
+          <div className="md:hidden border-t border-[#D8B66E]/15 bg-[#17130C] px-5 py-5 space-y-2">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.to}
@@ -110,7 +109,7 @@ export function PublicLayout({ content, children }: PublicLayoutProps) {
               <Link
                 to="/inscription"
                 onClick={() => setMenuOpen(false)}
-                className="w-full inline-flex items-center justify-center px-5 py-3 rounded-lg bg-[#D8B66E] text-[#101827] text-sm font-semibold"
+                className="w-full inline-flex items-center justify-center px-5 py-3 rounded-lg bg-[#D8B66E] text-[#17130C] text-sm font-semibold"
               >
                 S’inscrire maintenant
               </Link>
@@ -121,7 +120,7 @@ export function PublicLayout({ content, children }: PublicLayoutProps) {
 
       <main className="flex-1">{children}</main>
 
-      <footer className="border-t border-[#D8B66E]/15 bg-[#0C121E]">
+      <footer className="border-t border-[#D8B66E]/15 bg-[#100D08]">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 py-12">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
             <div className="md:col-span-5 space-y-3">
@@ -131,7 +130,7 @@ export function PublicLayout({ content, children }: PublicLayoutProps) {
                   {content.organizationName}
                 </span>
               </div>
-              <p className="text-sm text-[#A5B0C0] max-w-sm leading-relaxed">
+              <p className="text-sm text-[#BCB09A] max-w-sm leading-relaxed">
                 {content.slogan}
                 {content.tagline ? ` · ${content.tagline}.` : ''}
               </p>
@@ -144,7 +143,7 @@ export function PublicLayout({ content, children }: PublicLayoutProps) {
 
             <div className="md:col-span-3 space-y-3">
               <p className="text-xs font-semibold tracking-wider text-[#D8B66E]">Navigation</p>
-              <ul className="space-y-2 text-sm text-[#A5B0C0]">
+              <ul className="space-y-2 text-sm text-[#BCB09A]">
                 {NAV_LINKS.map((item) => (
                   <li key={item.to}>
                     <a
@@ -171,7 +170,7 @@ export function PublicLayout({ content, children }: PublicLayoutProps) {
 
             <div className="md:col-span-4 space-y-3">
               <p className="text-xs font-semibold tracking-wider text-[#D8B66E]">Contacts</p>
-              <div className="space-y-2 text-sm text-[#A5B0C0]">
+              <div className="space-y-2 text-sm text-[#BCB09A]">
                 {content.phonePrimary && (
                   <a
                     href={`tel:${content.phonePrimary}`}
@@ -199,7 +198,7 @@ export function PublicLayout({ content, children }: PublicLayoutProps) {
                   </a>
                 )}
               </div>
-              <div className="flex flex-wrap gap-4 pt-2 text-xs text-[#A5B0C0]">
+              <div className="flex flex-wrap gap-4 pt-2 text-xs text-[#BCB09A]">
                 {content.facebookUrl && (
                   <a href={content.facebookUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[#F0D9A3]">
                     Facebook
@@ -219,7 +218,7 @@ export function PublicLayout({ content, children }: PublicLayoutProps) {
             </div>
           </div>
 
-          <div className="mt-10 pt-6 border-t border-[#D8B66E]/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#A5B0C0]">
+          <div className="mt-10 pt-6 border-t border-[#D8B66E]/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#BCB09A]">
             <p>© {new Date().getFullYear()} {content.organizationName}. Tous droits réservés.</p>
             <Link to="/admin" className="hover:text-[#F0D9A3] transition-colors">
               Espace administration

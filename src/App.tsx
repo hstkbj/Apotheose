@@ -69,14 +69,14 @@ export default function App() {
                 {bootLoading ? (
                   <div className="min-h-[70vh] flex flex-col items-center justify-center gap-4">
                     <div className="w-9 h-9 border-2 border-[#D8B66E] border-t-transparent rounded-full animate-spin" />
-                    <p className="text-sm text-[#A5B0C0]">Chargement de SpiritGrowth...</p>
+                    <p className="text-sm text-[#BCB09A]">Chargement de SpiritGrowth...</p>
                   </div>
                 ) : bootError ? (
                   <div className="mx-auto max-w-xl px-6 py-24 text-center space-y-3">
                     <h1 className="font-display text-3xl text-[#F4EEDF]">
                       Connexion momentanément indisponible
                     </h1>
-                    <p className="text-sm text-[#A5B0C0]">{bootError}</p>
+                    <p className="text-sm text-[#BCB09A]">{bootError}</p>
                   </div>
                 ) : (
                   <HomePage events={events} content={content} />

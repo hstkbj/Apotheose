@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { UserPlus, Trash2 } from 'lucide-react';
+import { UserPlus, Trash2, Mail } from 'lucide-react';
 import { AdminLayout } from '../../components/AdminLayout.tsx';
 import { authFetch } from '../../lib/supabase.ts';
 import { useAuth } from '../../context/AuthContext.tsx';
@@ -57,7 +57,8 @@ export function SettingsPage() {
       setNewEmail('');
       setNewName('');
       setNewRole('staff');
-      toastSuccess('Accès autorisé ajouté');
+      if (data.emailSent) toastSuccess('Compte créé, accès envoyés par e-mail');
+      else toastError('Compte ajouté, mais e-mail non envoyé', data.warning);
       void loadProfiles();
     } catch {
       toastError('Erreur réseau');
@@ -102,6 +103,31 @@ export function SettingsPage() {
     }
   };
 
+  const [sendingId, setSendingId] = useState<string | null>(null);
+
+  const handleSendAccess = async (p: AdminProfile) => {
+    const ok = await confirmAction({
+      title: `Renvoyer les accès à ${p.fullName} ?`,
+      text: `Un nouveau mot de passe sera envoyé à ${p.email}. L’ancien ne fonctionnera plus.`,
+      confirmText: 'Envoyer',
+    });
+    if (!ok) return;
+    setSendingId(p.id);
+    try {
+      const res = await authFetch(`/api/admin/profiles/${p.id}/send-access`, { method: 'POST' });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toastError('Envoi impossible', data.error);
+        return;
+      }
+      toastSuccess('Nouveaux accès envoyés');
+    } catch {
+      toastError('Erreur réseau');
+    } finally {
+      setSendingId(null);
+    }
+  };
+
   const handleDelete = async (p: AdminProfile) => {
     const ok = await confirmAction({
       title: `Retirer l’accès de ${p.fullName} ?`,
@@ -127,10 +153,10 @@ export function SettingsPage() {
   return (
     <AdminLayout title="Paramètres & Accès">
       <div className="max-w-4xl space-y-8">
-        <div className="border border-[#D8B66E]/20 bg-[#182438] rounded-xl p-6 space-y-2">
+        <div className="border border-[#D8B66E]/20 bg-[#241D12] rounded-xl p-6 space-y-2">
           <p className="text-xs text-[#D8B66E] font-medium">Votre profil connecté</p>
           <p className="text-lg font-semibold text-[#F4EEDF]">{currentProfile?.fullName}</p>
-          <p className="text-sm text-[#A5B0C0]">
+          <p className="text-sm text-[#BCB09A]">
             {currentProfile?.email} · {getRoleLabel(currentProfile?.role || '')}
           </p>
         </div>
@@ -138,13 +164,13 @@ export function SettingsPage() {
         {isSuperAdmin && (
           <form
             onSubmit={handleAdd}
-            className="border border-[#D8B66E]/20 bg-[#182438] rounded-xl p-6 space-y-4"
+            className="border border-[#D8B66E]/20 bg-[#241D12] rounded-xl p-6 space-y-4"
           >
             <h2 className="text-sm font-semibold text-[#F0D9A3]">
               Autoriser un administrateur ou agent de contrôle
             </h2>
-            <p className="text-xs text-[#A5B0C0]">
-              L’utilisateur pourra se connecter via Google avec cette adresse e-mail exacte.
+            <p className="text-xs text-[#BCB09A]">
+              La personne recevra par e-mail son mot de passe et le lien de connexion.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <input
@@ -153,7 +179,7 @@ export function SettingsPage() {
                 placeholder="Nom complet"
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
-                className="rounded-lg bg-[#101827] border border-[#A5B0C0]/25 px-3 py-2 text-sm text-[#F4EEDF]"
+                className="rounded-lg bg-[#17130C] border border-[#BCB09A]/25 px-3 py-2 text-sm text-[#F4EEDF]"
               />
               <input
                 type="email"
@@ -161,12 +187,12 @@ export function SettingsPage() {
                 placeholder="adresse@gmail.com"
                 value={newEmail}
                 onChange={(e) => setNewEmail(e.target.value)}
-                className="rounded-lg bg-[#101827] border border-[#A5B0C0]/25 px-3 py-2 text-sm text-[#F4EEDF]"
+                className="rounded-lg bg-[#17130C] border border-[#BCB09A]/25 px-3 py-2 text-sm text-[#F4EEDF]"
               />
               <select
                 value={newRole}
                 onChange={(e) => setNewRole(e.target.value as AdminRole)}
-                className="rounded-lg bg-[#101827] border border-[#A5B0C0]/25 px-3 py-2 text-sm text-[#F4EEDF]"
+                className="rounded-lg bg-[#17130C] border border-[#BCB09A]/25 px-3 py-2 text-sm text-[#F4EEDF]"
               >
                 <option value="staff">Agent de contrôle (scan & invités)</option>
                 <option value="admin">Administrateur (gestion complète)</option>
@@ -176,7 +202,7 @@ export function SettingsPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#D8B66E] text-[#101827] text-xs font-semibold hover:bg-[#F0D9A3]"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#D8B66E] text-[#17130C] text-xs font-semibold hover:bg-[#F0D9A3]"
             >
               <UserPlus className="w-4 h-4" />
               <span>{submitting ? 'Ajout...' : 'Autoriser ce compte'}</span>
@@ -184,13 +210,13 @@ export function SettingsPage() {
           </form>
         )}
 
-        <div className="border border-[#D8B66E]/20 bg-[#182438] rounded-xl overflow-hidden">
+        <div className="border border-[#D8B66E]/20 bg-[#241D12] rounded-xl overflow-hidden">
           <div className="px-6 py-4 border-b border-[#D8B66E]/15">
             <h2 className="text-sm font-semibold text-[#F4EEDF]">Comptes autorisés</h2>
           </div>
 
           {loading ? (
-            <p className="p-8 text-center text-sm text-[#A5B0C0]">Chargement...</p>
+            <p className="p-8 text-center text-sm text-[#BCB09A]">Chargement...</p>
           ) : (
             <div className="divide-y divide-[#D8B66E]/10">
               {profiles.map((p) => (
@@ -205,7 +231,7 @@ export function SettingsPage() {
                         <span className="ml-2 text-xs text-rose-400 font-normal">(Désactivé)</span>
                       )}
                     </p>
-                    <p className="text-xs text-[#A5B0C0]">{p.email}</p>
+                    <p className="text-xs text-[#BCB09A]">{p.email}</p>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
@@ -214,7 +240,7 @@ export function SettingsPage() {
                         <select
                           value={p.role}
                           onChange={(e) => void handleRoleChange(p, e.target.value as AdminRole)}
-                          className="rounded-lg bg-[#101827] border border-[#A5B0C0]/25 px-2.5 py-1.5 text-xs text-[#F4EEDF]"
+                          className="rounded-lg bg-[#17130C] border border-[#BCB09A]/25 px-2.5 py-1.5 text-xs text-[#F4EEDF]"
                         >
                           <option value="staff">Agent de contrôle</option>
                           <option value="admin">Administrateur</option>
@@ -222,8 +248,17 @@ export function SettingsPage() {
                         </select>
                         <button
                           type="button"
+                          onClick={() => void handleSendAccess(p)}
+                          disabled={!p.isActive || sendingId === p.id}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D8B66E]/25 text-xs text-[#F4EEDF] hover:bg-[#17130C] disabled:opacity-50"
+                        >
+                          <Mail className="w-3.5 h-3.5" />
+                          {sendingId === p.id ? 'Envoi...' : 'Renvoyer les accès'}
+                        </button>
+                        <button
+                          type="button"
                           onClick={() => void handleToggleActive(p)}
-                          className="px-3 py-1.5 rounded-lg border border-[#D8B66E]/25 text-xs text-[#F4EEDF] hover:bg-[#101827]"
+                          className="px-3 py-1.5 rounded-lg border border-[#D8B66E]/25 text-xs text-[#F4EEDF] hover:bg-[#17130C]"
                         >
                           {p.isActive ? 'Désactiver' : 'Réactiver'}
                         </button>

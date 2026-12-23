@@ -33,9 +33,9 @@ export const DEFAULT_EVENT_SEED = {
   slug: 'l-apotheose-2026',
   subtitle: 'SpiritGrowth présente',
   description:
-    "Un rassemblement solennel de louange, de prière et d'écoute pour conclure l'année dans la présence de Dieu. Venez vivre un temps d'adoration sincère, ouvert à tous ceux qui aspirent à une communion renouvelée.",
+    'Pour clore l’année, SpiritGrowth vous donne rendez-vous pour un après-midi de louange, de prière et d’adoration.',
   themeDescription:
-    "Au-delà des chants et des rassemblements, l'adoration véritable naît d'un cœur aligné en esprit et en vérité. Cette rencontre invite chacun à déposer les distractions, à honorer Dieu avec intégrité et à repartir fortifié pour la nouvelle saison.",
+    'Plus que des chants : un cœur sincère, aligné en esprit et en vérité.',
   coverImage: '/src/assets/images/hero_worship_sanctuary_1797930830042.jpg',
   eventDate: '2026-12-27',
   startTime: '15:00',
