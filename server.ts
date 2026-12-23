@@ -107,25 +107,32 @@ async function deliverAccess(
   profile: typeof profiles.$inferSelect,
 ): Promise<{ emailSent: boolean; warning?: string }> {
   // Vérifié avant de toucher au mot de passe : on ne l'invalide pas si l'envoi est impossible
-  if (!isAccountAdminConfigured() || !isMailConfigured()) {
+  const required = ['VITE_SUPABASE_URL', 'SMTP_HOST', 'SMTP_USER', 'SMTP_PASSWORD'];
+  const missing = required.filter((name) => !process.env[name]);
+  if (!isAccountAdminConfigured() && !process.env['SUPABASE_SECRET_KEY']) missing.push('SUPABASE_SECRET_KEY');
+  if (missing.length || !isAccountAdminConfigured() || !isMailConfigured()) {
     return {
       emailSent: false,
-      warning: 'Envoi impossible : configurez SUPABASE_SECRET_KEY et les variables SMTP_* sur le serveur.',
+      warning: `Envoi impossible. Variables manquantes sur le serveur : ${missing.join(', ')}.`,
     };
   }
   try {
     const password = await issuePassword(profile.email, profile.fullName);
-    const emailSent = await sendAccessEmail({
+    const failure = await sendAccessEmail({
       to: profile.email,
       fullName: profile.fullName,
       password,
     });
-    return emailSent
-      ? { emailSent }
-      : { emailSent, warning: 'L’e-mail n’est pas parti. Utilisez « Renvoyer les accès ».' };
+    return failure
+      ? { emailSent: false, warning: `L’e-mail n’est pas parti. ${failure}` }
+      : { emailSent: true };
   } catch (error) {
     console.error('Account provisioning failed:', error);
-    return { emailSent: false, warning: 'Le compte de connexion n’a pas pu être créé dans Supabase.' };
+    const detail = error instanceof Error ? error.message : String(error);
+    return {
+      emailSent: false,
+      warning: `Le compte de connexion n’a pas pu être créé dans Supabase. Détail : ${detail}`,
+    };
   }
 }
 
