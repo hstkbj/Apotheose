@@ -285,7 +285,7 @@ export function GuestsPage() {
             <button
               type="button"
               onClick={() => void handleExportCsv()}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#D8B66E]/25 text-xs font-medium text-[#F4EEDF] hover:bg-[#182438] whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#D8B66E]/25 text-xs font-medium text-[#F4EEDF] hover:bg-[#241D12] whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Export CSV</span>
@@ -297,7 +297,7 @@ export function GuestsPage() {
               setCreatedGuest(null);
               setShowCreate(true);
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#D8B66E] text-[#101827] text-xs font-semibold hover:bg-[#F0D9A3] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#D8B66E] text-[#17130C] text-xs font-semibold hover:bg-[#F0D9A3] whitespace-nowrap"
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span>Ajouter un invité</span>
@@ -310,7 +310,7 @@ export function GuestsPage() {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3 flex-1">
             <div className="relative flex-1 min-w-[210px] max-w-sm">
-              <Search className="w-4 h-4 text-[#A5B0C0] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#BCB09A] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="search"
                 value={q}
@@ -319,7 +319,7 @@ export function GuestsPage() {
                   setPage(1);
                 }}
                 placeholder="Nom, prénom, téléphone, code..."
-                className="w-full rounded-lg bg-[#182438] border border-[#D8B66E]/20 pl-9 pr-3 py-2 text-sm text-[#F4EEDF] placeholder-[#A5B0C0]/60 focus:border-[#D8B66E] focus:outline-none"
+                className="w-full rounded-lg bg-[#241D12] border border-[#D8B66E]/20 pl-9 pr-3 py-2 text-sm text-[#F4EEDF] placeholder-[#BCB09A]/60 focus:border-[#D8B66E] focus:outline-none"
               />
             </div>
 
@@ -329,7 +329,7 @@ export function GuestsPage() {
                 setEventId(e.target.value);
                 setPage(1);
               }}
-              className="rounded-lg bg-[#182438] border border-[#D8B66E]/20 px-3 py-2 text-sm text-[#F4EEDF] focus:border-[#D8B66E] focus:outline-none"
+              className="rounded-lg bg-[#241D12] border border-[#D8B66E]/20 px-3 py-2 text-sm text-[#F4EEDF] focus:border-[#D8B66E] focus:outline-none"
             >
               <option value="">Tous les événements</option>
               {events.map((ev) => (
@@ -345,7 +345,7 @@ export function GuestsPage() {
                 setStatus(e.target.value);
                 setPage(1);
               }}
-              className="rounded-lg bg-[#182438] border border-[#D8B66E]/20 px-3 py-2 text-sm text-[#F4EEDF] focus:border-[#D8B66E] focus:outline-none"
+              className="rounded-lg bg-[#241D12] border border-[#D8B66E]/20 px-3 py-2 text-sm text-[#F4EEDF] focus:border-[#D8B66E] focus:outline-none"
             >
               <option value="">Tous les statuts</option>
               <option value="registered">Inscrit</option>
@@ -367,10 +367,10 @@ export function GuestsPage() {
         </div>
 
         {/* Table */}
-        <div className="border border-[#D8B66E]/20 bg-[#182438] rounded-xl overflow-hidden">
+        <div className="border border-[#D8B66E]/20 bg-[#241D12] rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="border-b border-[#D8B66E]/15 text-xs text-[#A5B0C0] bg-[#141E30]">
+              <thead className="border-b border-[#D8B66E]/15 text-xs text-[#BCB09A] bg-[#1D170F]">
                 <tr>
                   <th className="px-4 py-3 font-medium">Invité</th>
                   <th className="px-4 py-3 font-medium">Téléphone</th>
@@ -384,27 +384,27 @@ export function GuestsPage() {
               <tbody className="divide-y divide-[#D8B66E]/10">
                 {loading ? (
                   <tr>
-                    <td colSpan={7} className="px-4 py-10 text-center text-[#A5B0C0]">
+                    <td colSpan={7} className="px-4 py-10 text-center text-[#BCB09A]">
                       Chargement des invités...
                     </td>
                   </tr>
                 ) : guests.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-4 py-12 text-center text-[#A5B0C0]">
+                    <td colSpan={7} className="px-4 py-12 text-center text-[#BCB09A]">
                       Aucun invité ne correspond à vos critères.
                     </td>
                   </tr>
                 ) : (
                   guests.map((g) => (
-                    <tr key={g.id} className="hover:bg-[#101827]/40 transition-colors">
+                    <tr key={g.id} className="hover:bg-[#17130C]/40 transition-colors">
                       <td className="px-4 py-3">
                         <p className="font-medium text-[#F4EEDF]">
                           {g.lastName} {g.firstName}
                         </p>
-                        {g.email && <p className="text-xs text-[#A5B0C0]">{g.email}</p>}
+                        {g.email && <p className="text-xs text-[#BCB09A]">{g.email}</p>}
                       </td>
                       <td className="px-4 py-3 tabular-nums text-[#F4EEDF]">{g.phone}</td>
-                      <td className="px-4 py-3 text-[#A5B0C0]">{g.eventTitle}</td>
+                      <td className="px-4 py-3 text-[#BCB09A]">{g.eventTitle}</td>
                       <td className="px-4 py-3 font-mono text-xs text-[#F0D9A3]">{g.passCode}</td>
                       <td className="px-4 py-3">
                         <span
@@ -419,7 +419,7 @@ export function GuestsPage() {
                           {getStatusLabel(g.attendanceStatus)}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-xs text-[#A5B0C0] tabular-nums">
+                      <td className="px-4 py-3 text-xs text-[#BCB09A] tabular-nums">
                         {formatDateTime(g.registeredAt)}
                       </td>
                       <td className="px-4 py-3">
@@ -428,7 +428,7 @@ export function GuestsPage() {
                             type="button"
                             onClick={() => void handleOpenDetail(g.id)}
                             title="Voir la fiche et le QR Code"
-                            className="p-2 rounded-lg text-[#A5B0C0] hover:text-[#F0D9A3] hover:bg-[#101827]"
+                            className="p-2 rounded-lg text-[#BCB09A] hover:text-[#F0D9A3] hover:bg-[#17130C]"
                           >
                             <Eye className="w-4 h-4" />
                           </button>
@@ -447,7 +447,7 @@ export function GuestsPage() {
                               type="button"
                               onClick={() => void handleDelete(g)}
                               title="Supprimer"
-                              className="p-2 rounded-lg text-[#A5B0C0] hover:text-rose-400 hover:bg-rose-500/10"
+                              className="p-2 rounded-lg text-[#BCB09A] hover:text-rose-400 hover:bg-rose-500/10"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -461,7 +461,7 @@ export function GuestsPage() {
             </table>
           </div>
 
-          <div className="px-4 py-3 border-t border-[#D8B66E]/15 flex items-center justify-between text-xs text-[#A5B0C0]">
+          <div className="px-4 py-3 border-t border-[#D8B66E]/15 flex items-center justify-between text-xs text-[#BCB09A]">
             <span className="tabular-nums">{totalCount} invité(s) au total</span>
             <div className="flex items-center gap-2">
               <button
@@ -491,7 +491,7 @@ export function GuestsPage() {
       {/* MANUAL CREATE MODAL */}
       {showCreate && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 overflow-y-auto">
-          <div className="w-full max-w-lg bg-[#182438] border border-[#D8B66E]/30 rounded-xl p-6 space-y-5 my-8">
+          <div className="w-full max-w-lg bg-[#241D12] border border-[#D8B66E]/30 rounded-xl p-6 space-y-5 my-8">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-2xl font-semibold text-[#F4EEDF]">
                 {createdGuest ? 'QR Code généré' : 'Enregistrer un invité'}
@@ -506,7 +506,7 @@ export function GuestsPage() {
                     setSearchParams(searchParams);
                   }
                 }}
-                className="p-1.5 text-[#A5B0C0] hover:text-[#F4EEDF]"
+                className="p-1.5 text-[#BCB09A] hover:text-[#F4EEDF]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -536,7 +536,7 @@ export function GuestsPage() {
                     required
                     value={cEventId}
                     onChange={(e) => setCEventId(e.target.value)}
-                    className="w-full rounded-lg bg-[#101827] border border-[#A5B0C0]/25 px-3 py-2.5 text-sm text-[#F4EEDF]"
+                    className="w-full rounded-lg bg-[#17130C] border border-[#BCB09A]/25 px-3 py-2.5 text-sm text-[#F4EEDF]"
                   >
                     {events.map((ev) => (
                       <option key={ev.id} value={ev.id}>
@@ -554,7 +554,7 @@ export function GuestsPage() {
                       required
                       value={cLastName}
                       onChange={(e) => setCLastName(e.target.value)}
-                      className="w-full rounded-lg bg-[#101827] border border-[#A5B0C0]/25 px-3 py-2.5 text-sm text-[#F4EEDF]"
+                      className="w-full rounded-lg bg-[#17130C] border border-[#BCB09A]/25 px-3 py-2.5 text-sm text-[#F4EEDF]"
                     />
                   </div>
                   <div>
@@ -566,7 +566,7 @@ export function GuestsPage() {
                       required
                       value={cFirstName}
                       onChange={(e) => setCFirstName(e.target.value)}
-                      className="w-full rounded-lg bg-[#101827] border border-[#A5B0C0]/25 px-3 py-2.5 text-sm text-[#F4EEDF]"
+                      className="w-full rounded-lg bg-[#17130C] border border-[#BCB09A]/25 px-3 py-2.5 text-sm text-[#F4EEDF]"
                     />
                   </div>
                 </div>
@@ -580,7 +580,7 @@ export function GuestsPage() {
                     required
                     value={cPhone}
                     onChange={(e) => setCPhone(e.target.value)}
-                    className="w-full rounded-lg bg-[#101827] border border-[#A5B0C0]/25 px-3 py-2.5 text-sm text-[#F4EEDF] tabular-nums"
+                    className="w-full rounded-lg bg-[#17130C] border border-[#BCB09A]/25 px-3 py-2.5 text-sm text-[#F4EEDF] tabular-nums"
                   />
                 </div>
 
@@ -592,14 +592,14 @@ export function GuestsPage() {
                     type="email"
                     value={cEmail}
                     onChange={(e) => setCEmail(e.target.value)}
-                    className="w-full rounded-lg bg-[#101827] border border-[#A5B0C0]/25 px-3 py-2.5 text-sm text-[#F4EEDF]"
+                    className="w-full rounded-lg bg-[#17130C] border border-[#BCB09A]/25 px-3 py-2.5 text-sm text-[#F4EEDF]"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={cSubmitting}
-                  className="w-full py-3 rounded-lg bg-[#D8B66E] text-[#101827] text-sm font-semibold hover:bg-[#F0D9A3] disabled:opacity-60"
+                  className="w-full py-3 rounded-lg bg-[#D8B66E] text-[#17130C] text-sm font-semibold hover:bg-[#F0D9A3] disabled:opacity-60"
                 >
                   {cSubmitting ? 'Enregistrement...' : 'Enregistrer et créer le QR Code'}
                 </button>
@@ -612,13 +612,13 @@ export function GuestsPage() {
       {/* GUEST DETAIL MODAL */}
       {detailGuest && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 overflow-y-auto">
-          <div className="w-full max-w-3xl bg-[#101827] border border-[#D8B66E]/30 rounded-xl p-6 space-y-6 my-8 max-h-[90vh] overflow-y-auto">
+          <div className="w-full max-w-3xl bg-[#17130C] border border-[#D8B66E]/30 rounded-xl p-6 space-y-6 my-8 max-h-[90vh] overflow-y-auto">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 className="font-display text-3xl font-semibold text-[#F4EEDF]">
                   {detailGuest.firstName} {detailGuest.lastName}
                 </h2>
-                <p className="text-xs text-[#A5B0C0] mt-1 tabular-nums">
+                <p className="text-xs text-[#BCB09A] mt-1 tabular-nums">
                   {detailGuest.phone}
                   {detailGuest.email ? ` · ${detailGuest.email}` : ''} · Origine :{' '}
                   {getSourceLabel(detailGuest.registrationSource)}
@@ -627,7 +627,7 @@ export function GuestsPage() {
               <button
                 type="button"
                 onClick={() => setDetailGuest(null)}
-                className="p-1.5 text-[#A5B0C0] hover:text-[#F4EEDF]"
+                className="p-1.5 text-[#BCB09A] hover:text-[#F4EEDF]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -651,8 +651,8 @@ export function GuestsPage() {
               </div>
 
               <div className="md:col-span-6 space-y-5">
-                <div className="border border-[#D8B66E]/20 bg-[#182438] rounded-xl p-5 space-y-3">
-                  <p className="text-xs text-[#A5B0C0]">Statut actuel</p>
+                <div className="border border-[#D8B66E]/20 bg-[#241D12] rounded-xl p-5 space-y-3">
+                  <p className="text-xs text-[#BCB09A]">Statut actuel</p>
                   <p
                     className={`text-xl font-semibold ${
                       detailGuest.attendanceStatus === 'present'
@@ -665,7 +665,7 @@ export function GuestsPage() {
                     {getStatusLabel(detailGuest.attendanceStatus)}
                   </p>
                   {detailGuest.checkedInAt && (
-                    <p className="text-xs text-[#A5B0C0] tabular-nums">
+                    <p className="text-xs text-[#BCB09A] tabular-nums">
                       Arrivée enregistrée le {formatDateTime(detailGuest.checkedInAt)}
                       {detailGuest.checkedInByName ? ` par ${detailGuest.checkedInByName}` : ''}
                     </p>
@@ -681,7 +681,7 @@ export function GuestsPage() {
                         className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                           detailGuest.attendanceStatus === s
                             ? 'border-[#D8B66E]/50 text-[#F0D9A3] bg-[#D8B66E]/10 cursor-default'
-                            : 'border-[#A5B0C0]/25 text-[#A5B0C0] hover:text-[#F4EEDF]'
+                            : 'border-[#BCB09A]/25 text-[#BCB09A] hover:text-[#F4EEDF]'
                         }`}
                       >
                         {getStatusLabel(s)}
@@ -690,7 +690,7 @@ export function GuestsPage() {
                   </div>
                 </div>
 
-                <div className="border border-[#D8B66E]/20 bg-[#182438] rounded-xl p-5 space-y-3">
+                <div className="border border-[#D8B66E]/20 bg-[#241D12] rounded-xl p-5 space-y-3">
                   <h3 className="text-xs font-semibold text-[#F0D9A3]">Historique des contrôles</h3>
                   {detailLogs.length > 0 ? (
                     <div className="divide-y divide-[#D8B66E]/10 text-xs">
@@ -699,15 +699,15 @@ export function GuestsPage() {
                           <p className="text-[#F4EEDF] font-medium">
                             {getStatusLabel(log.newStatus)} — par {log.performedByName}
                           </p>
-                          <p className="text-[#A5B0C0] tabular-nums">
+                          <p className="text-[#BCB09A] tabular-nums">
                             {formatDateTime(log.performedAt)}
                           </p>
-                          {log.notes && <p className="text-[#A5B0C0] italic">{log.notes}</p>}
+                          {log.notes && <p className="text-[#BCB09A] italic">{log.notes}</p>}
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-xs text-[#A5B0C0]">Aucun changement de statut enregistré.</p>
+                    <p className="text-xs text-[#BCB09A]">Aucun changement de statut enregistré.</p>
                   )}
                 </div>
               </div>

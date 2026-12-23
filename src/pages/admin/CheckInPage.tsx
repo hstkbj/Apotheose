@@ -325,14 +325,14 @@ export function CheckInPage() {
         {/* Event selector & Tabs */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <label htmlFor="checkin-event" className="text-xs text-[#A5B0C0] whitespace-nowrap">
+            <label htmlFor="checkin-event" className="text-xs text-[#BCB09A] whitespace-nowrap">
               Événement actif :
             </label>
             <select
               id="checkin-event"
               value={selectedEventId}
               onChange={(e) => setSelectedEventId(e.target.value)}
-              className="rounded-lg bg-[#182438] border border-[#D8B66E]/25 px-3 py-2 text-sm text-[#F4EEDF] focus:border-[#D8B66E] focus:outline-none"
+              className="rounded-lg bg-[#241D12] border border-[#D8B66E]/25 px-3 py-2 text-sm text-[#F4EEDF] focus:border-[#D8B66E] focus:outline-none"
             >
               <option value="">Tous les événements</option>
               {events.map((ev) => (
@@ -343,7 +343,7 @@ export function CheckInPage() {
             </select>
           </div>
 
-          <div className="inline-flex p-1 rounded-lg bg-[#182438] border border-[#D8B66E]/20">
+          <div className="inline-flex p-1 rounded-lg bg-[#241D12] border border-[#D8B66E]/20">
             {[
               { id: 'camera' as const, label: 'Caméra QR', icon: Camera },
               { id: 'manual' as const, label: 'Recherche', icon: Search },
@@ -361,8 +361,8 @@ export function CheckInPage() {
                   }}
                   className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
                     active
-                      ? 'bg-[#D8B66E] text-[#101827] font-semibold'
-                      : 'text-[#A5B0C0] hover:text-[#F4EEDF]'
+                      ? 'bg-[#D8B66E] text-[#17130C] font-semibold'
+                      : 'text-[#BCB09A] hover:text-[#F4EEDF]'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -376,11 +376,11 @@ export function CheckInPage() {
         {/* CAMERA TAB */}
         {tab === 'camera' && (
           <div className="space-y-5">
-            <div className="border border-[#D8B66E]/25 bg-[#182438] rounded-xl p-5 sm:p-6 space-y-4">
+            <div className="border border-[#D8B66E]/25 bg-[#241D12] rounded-xl p-5 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-base font-semibold text-[#F4EEDF]">Scanner un QR Code</h2>
-                  <p className="text-xs text-[#A5B0C0]">
+                  <p className="text-xs text-[#BCB09A]">
                     Accepte les billets SpiritGrowth et les QR Codes de contact vCard.
                   </p>
                 </div>
@@ -398,7 +398,7 @@ export function CheckInPage() {
                   <button
                     type="button"
                     onClick={() => void startCamera()}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#D8B66E] text-[#101827] text-xs font-semibold hover:bg-[#F0D9A3]"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#D8B66E] text-[#17130C] text-xs font-semibold hover:bg-[#F0D9A3]"
                   >
                     <Camera className="w-4 h-4" />
                     <span>Activer la caméra</span>
@@ -412,7 +412,7 @@ export function CheckInPage() {
                   <button
                     type="button"
                     onClick={() => setTab('manual')}
-                    className="px-3.5 py-2 rounded-lg bg-[#D8B66E] text-[#101827] text-xs font-semibold whitespace-nowrap shrink-0"
+                    className="px-3.5 py-2 rounded-lg bg-[#D8B66E] text-[#17130C] text-xs font-semibold whitespace-nowrap shrink-0"
                   >
                     Recherche manuelle
                   </button>
@@ -429,7 +429,7 @@ export function CheckInPage() {
                 {!cameraActive && (
                   <div className="text-center px-6 space-y-3">
                     <ScanLine className="w-10 h-10 mx-auto text-[#D8B66E]/70" />
-                    <p className="text-sm text-[#A5B0C0]">
+                    <p className="text-sm text-[#BCB09A]">
                       Appuyez sur « Activer la caméra » pour commencer le contrôle des billets.
                     </p>
                   </div>
@@ -447,13 +447,13 @@ export function CheckInPage() {
 
             {/* Scan Result Panel */}
             {scanState.kind === 'checking' && (
-              <div className="border border-[#D8B66E]/25 bg-[#182438] rounded-xl p-6 text-center text-sm text-[#A5B0C0]">
+              <div className="border border-[#D8B66E]/25 bg-[#241D12] rounded-xl p-6 text-center text-sm text-[#BCB09A]">
                 Vérification sécurisée du jeton en cours...
               </div>
             )}
 
             {scanState.kind === 'valid' && (
-              <div className="border border-emerald-500/40 bg-[#182438] rounded-xl p-6 space-y-5">
+              <div className="border border-emerald-500/40 bg-[#241D12] rounded-xl p-6 space-y-5">
                 <div className="flex items-start gap-3">
                   <CheckCircle2 className="w-7 h-7 text-emerald-400 shrink-0" />
                   <div>
@@ -463,7 +463,7 @@ export function CheckInPage() {
                     <h3 className="font-display text-3xl font-semibold text-[#F4EEDF] mt-1">
                       {scanState.guest.firstName} {scanState.guest.lastName}
                     </h3>
-                    <p className="text-sm text-[#A5B0C0] mt-1 tabular-nums">
+                    <p className="text-sm text-[#BCB09A] mt-1 tabular-nums">
                       {scanState.guest.phone} · {scanState.guest.eventTitle} · Réf{' '}
                       {scanState.guest.passCode}
                     </p>
@@ -487,7 +487,7 @@ export function CheckInPage() {
                   <button
                     type="button"
                     onClick={() => setScanState({ kind: 'idle' })}
-                    className="py-3.5 px-5 rounded-lg border border-[#A5B0C0]/30 text-[#F4EEDF] text-sm font-semibold hover:bg-[#101827] transition-colors"
+                    className="py-3.5 px-5 rounded-lg border border-[#BCB09A]/30 text-[#F4EEDF] text-sm font-semibold hover:bg-[#17130C] transition-colors"
                   >
                     ANNULER
                   </button>
@@ -511,7 +511,7 @@ export function CheckInPage() {
                 <button
                   type="button"
                   onClick={() => setScanState({ kind: 'idle' })}
-                  className="px-4 py-2 rounded-lg bg-[#D8B66E] text-[#101827] text-xs font-semibold whitespace-nowrap"
+                  className="px-4 py-2 rounded-lg bg-[#D8B66E] text-[#17130C] text-xs font-semibold whitespace-nowrap"
                 >
                   Scanner le suivant
                 </button>
@@ -571,14 +571,14 @@ export function CheckInPage() {
             )}
 
             {scanState.kind === 'whatsapp' && (
-              <div className="border border-[#D8B66E]/40 bg-[#182438] rounded-xl p-6 space-y-4">
+              <div className="border border-[#D8B66E]/40 bg-[#241D12] rounded-xl p-6 space-y-4">
                 <div className="flex items-start gap-3">
                   <AlertTriangle className="w-6 h-6 text-[#D8B66E] shrink-0" />
                   <div>
                     <h3 className="text-base font-semibold text-[#F4EEDF]">
                       Lien WhatsApp détecté
                     </h3>
-                    <p className="text-sm text-[#A5B0C0] mt-1 leading-relaxed">
+                    <p className="text-sm text-[#BCB09A] mt-1 leading-relaxed">
                       Un QR Code de profil ou de discussion WhatsApp ne transmet pas automatiquement
                       le nom, le prénom ou le numéro de téléphone privé de l’invité. Vous pouvez
                       ouvrir WhatsApp ou enregistrer la personne manuellement.
@@ -590,7 +590,7 @@ export function CheckInPage() {
                     href={scanState.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#D8B66E] text-[#101827] text-xs font-semibold"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#D8B66E] text-[#17130C] text-xs font-semibold"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>Ouvrir WhatsApp</span>
@@ -636,7 +636,7 @@ export function CheckInPage() {
                       stopCamera();
                       setTab('quick');
                     }}
-                    className="px-4 py-2 rounded-lg bg-[#D8B66E] text-[#101827] text-xs font-semibold"
+                    className="px-4 py-2 rounded-lg bg-[#D8B66E] text-[#17130C] text-xs font-semibold"
                   >
                     Inscrire cet invité
                   </button>
@@ -648,12 +648,12 @@ export function CheckInPage() {
 
         {/* MANUAL SEARCH TAB */}
         {tab === 'manual' && (
-          <div className="border border-[#D8B66E]/25 bg-[#182438] rounded-xl p-5 sm:p-6 space-y-5">
+          <div className="border border-[#D8B66E]/25 bg-[#241D12] rounded-xl p-5 sm:p-6 space-y-5">
             <div>
               <h2 className="text-base font-semibold text-[#F4EEDF]">
                 Recherche manuelle d’un invité
               </h2>
-              <p className="text-xs text-[#A5B0C0]">
+              <p className="text-xs text-[#BCB09A]">
                 Recherchez par nom, prénom, numéro de téléphone ou code billet.
               </p>
             </div>
@@ -664,12 +664,12 @@ export function CheckInPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Ex. Mensah, Rachel, 0159031452..."
-                className="flex-1 rounded-lg bg-[#101827] border border-[#A5B0C0]/25 px-3.5 py-2.5 text-sm text-[#F4EEDF] placeholder-[#A5B0C0]/50 focus:border-[#D8B66E] focus:outline-none"
+                className="flex-1 rounded-lg bg-[#17130C] border border-[#BCB09A]/25 px-3.5 py-2.5 text-sm text-[#F4EEDF] placeholder-[#BCB09A]/50 focus:border-[#D8B66E] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={searching}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#D8B66E] text-[#101827] text-sm font-semibold hover:bg-[#F0D9A3] whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#D8B66E] text-[#17130C] text-sm font-semibold hover:bg-[#F0D9A3] whitespace-nowrap"
               >
                 <Search className="w-4 h-4" />
                 <span>{searching ? 'Recherche...' : 'Rechercher'}</span>
@@ -687,7 +687,7 @@ export function CheckInPage() {
                       <p className="font-semibold text-[#F4EEDF]">
                         {g.firstName} {g.lastName}
                       </p>
-                      <p className="text-xs text-[#A5B0C0] tabular-nums">
+                      <p className="text-xs text-[#BCB09A] tabular-nums">
                         {g.phone} · {g.passCode} · {g.eventTitle}
                       </p>
                       {g.attendanceStatus === 'present' && g.checkedInAt && (
@@ -725,7 +725,7 @@ export function CheckInPage() {
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-[#A5B0C0] text-center py-6">
+              <p className="text-xs text-[#BCB09A] text-center py-6">
                 Saisissez un nom ou numéro pour afficher les invités correspondants.
               </p>
             )}
@@ -737,13 +737,13 @@ export function CheckInPage() {
           <div className="space-y-6">
             <form
               onSubmit={handleQuickRegister}
-              className="border border-[#D8B66E]/25 bg-[#182438] rounded-xl p-5 sm:p-6 space-y-5"
+              className="border border-[#D8B66E]/25 bg-[#241D12] rounded-xl p-5 sm:p-6 space-y-5"
             >
               <div>
                 <h2 className="text-base font-semibold text-[#F4EEDF]">
                   Enregistrement rapide à l’entrée
                 </h2>
-                <p className="text-xs text-[#A5B0C0]">
+                <p className="text-xs text-[#BCB09A]">
                   Pour les invités non inscrits en ligne ou préremplis depuis un QR Code vCard.
                 </p>
               </div>
@@ -762,7 +762,7 @@ export function CheckInPage() {
                     required
                     value={qLastName}
                     onChange={(e) => setQLastName(e.target.value)}
-                    className="w-full rounded-lg bg-[#101827] border border-[#A5B0C0]/25 px-3.5 py-2.5 text-sm text-[#F4EEDF] focus:border-[#D8B66E] focus:outline-none"
+                    className="w-full rounded-lg bg-[#17130C] border border-[#BCB09A]/25 px-3.5 py-2.5 text-sm text-[#F4EEDF] focus:border-[#D8B66E] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -774,7 +774,7 @@ export function CheckInPage() {
                     required
                     value={qFirstName}
                     onChange={(e) => setQFirstName(e.target.value)}
-                    className="w-full rounded-lg bg-[#101827] border border-[#A5B0C0]/25 px-3.5 py-2.5 text-sm text-[#F4EEDF] focus:border-[#D8B66E] focus:outline-none"
+                    className="w-full rounded-lg bg-[#17130C] border border-[#BCB09A]/25 px-3.5 py-2.5 text-sm text-[#F4EEDF] focus:border-[#D8B66E] focus:outline-none"
                   />
                 </div>
               </div>
@@ -789,7 +789,7 @@ export function CheckInPage() {
                     required
                     value={qPhone}
                     onChange={(e) => setQPhone(e.target.value)}
-                    className="w-full rounded-lg bg-[#101827] border border-[#A5B0C0]/25 px-3.5 py-2.5 text-sm text-[#F4EEDF] tabular-nums focus:border-[#D8B66E] focus:outline-none"
+                    className="w-full rounded-lg bg-[#17130C] border border-[#BCB09A]/25 px-3.5 py-2.5 text-sm text-[#F4EEDF] tabular-nums focus:border-[#D8B66E] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -800,7 +800,7 @@ export function CheckInPage() {
                     type="email"
                     value={qEmail}
                     onChange={(e) => setQEmail(e.target.value)}
-                    className="w-full rounded-lg bg-[#101827] border border-[#A5B0C0]/25 px-3.5 py-2.5 text-sm text-[#F4EEDF] focus:border-[#D8B66E] focus:outline-none"
+                    className="w-full rounded-lg bg-[#17130C] border border-[#BCB09A]/25 px-3.5 py-2.5 text-sm text-[#F4EEDF] focus:border-[#D8B66E] focus:outline-none"
                   />
                 </div>
               </div>
@@ -818,7 +818,7 @@ export function CheckInPage() {
               <button
                 type="submit"
                 disabled={qSubmitting}
-                className="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#D8B66E] text-[#101827] text-sm font-semibold hover:bg-[#F0D9A3] disabled:opacity-60"
+                className="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#D8B66E] text-[#17130C] text-sm font-semibold hover:bg-[#F0D9A3] disabled:opacity-60"
               >
                 {qSubmitting ? 'Enregistrement...' : 'Enregistrer et générer le QR Code'}
               </button>

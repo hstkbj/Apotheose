@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import express, { type Request, type Response } from 'express';
-import { and, count, desc, eq, ilike, ne, or, sql } from 'drizzle-orm';
+import { and, count, desc, eq, ilike, inArray, ne, or, sql } from 'drizzle-orm';
 import { db } from './src/db/index.ts';
 import {
   attendanceLogs,
@@ -21,11 +21,16 @@ import {
   eventSchema,
   guestRegistrationSchema,
   normalizePhone,
+  phoneVariants,
+  pickProvided,
   profileCreateSchema,
   siteContentSchema,
   updateGuestStatusSchema,
   type SiteContentSettings,
 } from './src/shared/validation.ts';
+import { isMailConfigured, sendAccessEmail, sendTicketEmail } from './src/lib/mailer.ts';
+import { isAccountAdminConfigured, issuePassword } from './src/lib/accounts.ts';
+import { rateLimit } from './src/lib/rate-limit.ts';
 
 const PORT = Number(process.env['PORT'] || 3000);
 const isProduction =
@@ -97,6 +102,33 @@ function sanitizeGuestForAdmin(g: typeof guests.$inferSelect) {
   };
 }
 
+/** Génère un nouveau mot de passe et l'envoie par e-mail. Ne le renvoie jamais au navigateur. */
+async function deliverAccess(
+  profile: typeof profiles.$inferSelect,
+): Promise<{ emailSent: boolean; warning?: string }> {
+  // Vérifié avant de toucher au mot de passe : on ne l'invalide pas si l'envoi est impossible
+  if (!isAccountAdminConfigured() || !isMailConfigured()) {
+    return {
+      emailSent: false,
+      warning: 'Envoi impossible : configurez SUPABASE_SECRET_KEY et les variables SMTP_* sur le serveur.',
+    };
+  }
+  try {
+    const password = await issuePassword(profile.email, profile.fullName);
+    const emailSent = await sendAccessEmail({
+      to: profile.email,
+      fullName: profile.fullName,
+      password,
+    });
+    return emailSent
+      ? { emailSent }
+      : { emailSent, warning: 'L’e-mail n’est pas parti. Utilisez « Renvoyer les accès ».' };
+  } catch (error) {
+    console.error('Account provisioning failed:', error);
+    return { emailSent: false, warning: 'Le compte de connexion n’a pas pu être créé dans Supabase.' };
+  }
+}
+
 export async function createApp() {
   const app = express();
   app.set('trust proxy', 1);
@@ -143,7 +175,10 @@ export async function createApp() {
     }
   });
 
-  app.post('/api/public/register', async (req: Request, res: Response) => {
+  // Protège le quota d'envoi d'e-mails contre les abus (large : un même réseau peut inscrire plusieurs personnes)
+  const registerLimit = rateLimit({ max: 30, windowMs: 10 * 60_000 });
+
+  app.post('/api/public/register', registerLimit, async (req: Request, res: Response) => {
     const parsed = guestRegistrationSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
@@ -171,7 +206,7 @@ export async function createApp() {
       const duplicate = await db
         .select({ id: guests.id, passCode: guests.passCode })
         .from(guests)
-        .where(and(eq(guests.eventId, eventId), eq(guests.phoneNormalized, phoneNormalized)))
+        .where(and(eq(guests.eventId, eventId), inArray(guests.phoneNormalized, phoneVariants(phone))))
         .limit(1);
 
       if (duplicate.length > 0) {
@@ -205,7 +240,18 @@ export async function createApp() {
         })
         .returning();
 
+      // Attendu avant de répondre : sur Vercel, un envoi en arrière-plan serait interrompu
+      const emailSent = await sendTicketEmail({
+        to: created.email,
+        firstName: created.firstName,
+        lastName: created.lastName,
+        passCode: created.passCode,
+        token: qrToken,
+        event,
+      });
+
       res.status(201).json({
+        emailSent,
         confirmation: {
           token: qrToken,
           passCode: created.passCode,
@@ -564,7 +610,7 @@ export async function createApp() {
       try {
         const [updated] = await db
           .update(events)
-          .set({ ...parsed.data, updatedAt: new Date() })
+          .set({ ...pickProvided(parsed.data, req.body), updatedAt: new Date() })
           .where(eq(events.id, id))
           .returning();
         if (!updated) {
@@ -925,7 +971,7 @@ export async function createApp() {
         const duplicate = await db
           .select({ id: guests.id })
           .from(guests)
-          .where(and(eq(guests.eventId, eventId), eq(guests.phoneNormalized, phoneNormalized)))
+          .where(and(eq(guests.eventId, eventId), inArray(guests.phoneNormalized, phoneVariants(phone))))
           .limit(1);
         if (duplicate.length > 0) {
           res.status(409).json({
@@ -976,7 +1022,19 @@ export async function createApp() {
           return guest;
         });
 
+        const emailSent = created.email
+          ? await sendTicketEmail({
+              to: created.email,
+              firstName: created.firstName,
+              lastName: created.lastName,
+              passCode: created.passCode,
+              token: qrToken,
+              event,
+            })
+          : false;
+
         res.status(201).json({
+          emailSent,
           guest: {
             ...sanitizeGuestForAdmin(created),
             eventTitle: event.title,
@@ -1414,7 +1472,8 @@ export async function createApp() {
             isActive: parsed.data.isActive,
           })
           .returning();
-        res.status(201).json({ profile: created });
+        const access = await deliverAccess(created);
+        res.status(201).json({ profile: created, ...access });
       } catch (error) {
         if (isPgUniqueError(error)) {
           res.status(409).json({ error: 'Cette adresse e-mail dispose déjà d’un accès.' });
@@ -1422,6 +1481,43 @@ export async function createApp() {
         }
         console.error('Create profile failed:', error);
         res.status(500).json({ error: 'Impossible d’ajouter ce compte.' });
+      }
+    },
+  );
+
+  app.post(
+    '/api/admin/profiles/:id/send-access',
+    requireAuth,
+    requireProfile('super_admin'),
+    async (req: AuthRequest, res: Response) => {
+      const id = String(req.params['id'] || '');
+      if (!isUuid(id)) {
+        res.status(400).json({ error: 'Identifiant invalide.' });
+        return;
+      }
+      if (id === req.profile!.id) {
+        res.status(400).json({ error: 'Vous ne pouvez pas régénérer votre propre mot de passe ici.' });
+        return;
+      }
+      try {
+        const [target] = await db.select().from(profiles).where(eq(profiles.id, id)).limit(1);
+        if (!target) {
+          res.status(404).json({ error: 'Compte introuvable.' });
+          return;
+        }
+        if (!target.isActive) {
+          res.status(400).json({ error: 'Réactivez ce compte avant de renvoyer ses accès.' });
+          return;
+        }
+        const access = await deliverAccess(target);
+        if (!access.emailSent) {
+          res.status(502).json({ error: access.warning });
+          return;
+        }
+        res.json(access);
+      } catch (error) {
+        console.error('Send access failed:', error);
+        res.status(500).json({ error: 'Impossible de renvoyer les accès.' });
       }
     },
   );
@@ -1441,7 +1537,8 @@ export async function createApp() {
         res.status(400).json({ error: 'Données invalides.' });
         return;
       }
-      if (id === req.profile!.id && (parsed.data.isActive === false || (parsed.data.role && parsed.data.role !== 'super_admin'))) {
+      const changes = pickProvided(parsed.data, req.body);
+      if (id === req.profile!.id && (changes.isActive === false || (changes.role && changes.role !== 'super_admin'))) {
         res.status(400).json({
           error: 'Vous ne pouvez pas désactiver ou rétrograder votre propre compte super administrateur.',
         });
@@ -1451,8 +1548,8 @@ export async function createApp() {
         const [updated] = await db
           .update(profiles)
           .set({
-            ...parsed.data,
-            ...(parsed.data.email ? { email: parsed.data.email.toLowerCase() } : {}),
+            ...changes,
+            ...(changes.email ? { email: changes.email.toLowerCase() } : {}),
             updatedAt: new Date(),
           })
           .where(eq(profiles.id, id))

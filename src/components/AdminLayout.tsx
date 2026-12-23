@@ -45,23 +45,23 @@ export function AdminLayout({ title, children, actions }: AdminLayoutProps) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#101827] flex flex-col items-center justify-center gap-4 px-5">
+      <div className="min-h-screen bg-[#17130C] flex flex-col items-center justify-center gap-4 px-5">
         <div className="w-10 h-10 border-2 border-[#D8B66E] border-t-transparent rounded-full animate-spin" />
-        <p className="text-sm text-[#A5B0C0]">Vérification de votre session...</p>
+        <p className="text-sm text-[#BCB09A]">Vérification de votre session...</p>
       </div>
     );
   }
 
   if (!user || !profile) {
     return (
-      <div className="min-h-screen bg-[#101827] text-[#F4EEDF] flex flex-col items-center justify-center px-5 py-12">
-        <div className="w-full max-w-md border border-[#D8B66E]/25 bg-[#182438] rounded-xl p-8 space-y-6">
+      <div className="min-h-screen bg-[#17130C] text-[#F4EEDF] flex flex-col items-center justify-center px-5 py-12">
+        <div className="w-full max-w-md border border-[#D8B66E]/25 bg-[#241D12] rounded-xl p-8 space-y-6">
           <div className="flex flex-col items-center text-center space-y-3">
             <BrandMark size={76} />
             <h1 className="font-display text-2xl font-bold tracking-tight text-[#F4EEDF]">
               Administration SpiritGrowth
             </h1>
-            <p className="text-sm text-[#A5B0C0] leading-relaxed">
+            <p className="text-sm text-[#BCB09A] leading-relaxed">
               Connectez-vous avec un compte e-mail et mot de passe créé dans Supabase
               Authentication. Aucune inscription publique n’est ouverte.
             </p>
@@ -79,13 +79,13 @@ export function AdminLayout({ title, children, actions }: AdminLayoutProps) {
 
           {user && !profile ? (
             <div className="space-y-3">
-              <p className="text-xs text-center text-[#A5B0C0]">
+              <p className="text-xs text-center text-[#BCB09A]">
                 Connecté en tant que <span className="text-[#F4EEDF]">{user.email}</span>
               </p>
               <button
                 type="button"
                 onClick={() => void signOut()}
-                className="w-full py-3 rounded-lg border border-[#D8B66E]/40 text-sm font-medium text-[#F4EEDF] hover:bg-[#101827] transition-colors"
+                className="w-full py-3 rounded-lg border border-[#D8B66E]/40 text-sm font-medium text-[#F4EEDF] hover:bg-[#17130C] transition-colors"
               >
                 Changer de compte
               </button>
@@ -107,7 +107,7 @@ export function AdminLayout({ title, children, actions }: AdminLayoutProps) {
                   required
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
-                  className="w-full rounded-lg border border-[#D8B66E]/25 bg-[#101827] px-3 py-2.5 text-sm text-[#F4EEDF] outline-none focus:border-[#D8B66E]"
+                  className="w-full rounded-lg border border-[#D8B66E]/25 bg-[#17130C] px-3 py-2.5 text-sm text-[#F4EEDF] outline-none focus:border-[#D8B66E]"
                 />
               </label>
               <label className="block space-y-1.5">
@@ -119,12 +119,12 @@ export function AdminLayout({ title, children, actions }: AdminLayoutProps) {
                   required
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
-                  className="w-full rounded-lg border border-[#D8B66E]/25 bg-[#101827] px-3 py-2.5 text-sm text-[#F4EEDF] outline-none focus:border-[#D8B66E]"
+                  className="w-full rounded-lg border border-[#D8B66E]/25 bg-[#17130C] px-3 py-2.5 text-sm text-[#F4EEDF] outline-none focus:border-[#D8B66E]"
                 />
               </label>
               <button
                 type="submit"
-                className="w-full px-5 py-3.5 rounded-lg bg-[#D8B66E] text-[#101827] text-sm font-semibold hover:bg-[#F0D9A3] transition-colors"
+                className="w-full px-5 py-3.5 rounded-lg bg-[#D8B66E] text-[#17130C] text-sm font-semibold hover:bg-[#F0D9A3] transition-colors"
               >
                 Se connecter
               </button>
@@ -132,7 +132,7 @@ export function AdminLayout({ title, children, actions }: AdminLayoutProps) {
           )}
 
           <div className="pt-4 border-t border-[#D8B66E]/15 text-center">
-            <Link to="/" className="text-xs text-[#A5B0C0] hover:text-[#F0D9A3]">
+            <Link to="/" className="text-xs text-[#BCB09A] hover:text-[#F0D9A3]">
               Retour au site public
             </Link>
           </div>
@@ -158,7 +158,7 @@ export function AdminLayout({ title, children, actions }: AdminLayoutProps) {
           type="button"
           onClick={() => setDrawerOpen(false)}
           aria-label="Fermer le menu"
-          className="lg:hidden p-1.5 text-[#A5B0C0] hover:text-[#F4EEDF]"
+          className="lg:hidden p-1.5 text-[#BCB09A] hover:text-[#F4EEDF]"
         >
           <X className="w-5 h-5" />
         </button>
@@ -179,7 +179,7 @@ export function AdminLayout({ title, children, actions }: AdminLayoutProps) {
               className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
                 active
                   ? 'bg-[#D8B66E]/15 text-[#F0D9A3]'
-                  : 'text-[#A5B0C0] hover:bg-[#182438] hover:text-[#F4EEDF]'
+                  : 'text-[#BCB09A] hover:bg-[#241D12] hover:text-[#F4EEDF]'
               }`}
             >
               <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#D8B66E]' : ''}`} />
@@ -198,7 +198,7 @@ export function AdminLayout({ title, children, actions }: AdminLayoutProps) {
         <div className="flex flex-col gap-1">
           <Link
             to="/"
-            className="flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs text-[#A5B0C0] hover:bg-[#182438] hover:text-[#F4EEDF] transition-colors"
+            className="flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs text-[#BCB09A] hover:bg-[#241D12] hover:text-[#F4EEDF] transition-colors"
           >
             <ExternalLink className="w-3.5 h-3.5 shrink-0" />
             <span>Voir le site public</span>
@@ -206,7 +206,7 @@ export function AdminLayout({ title, children, actions }: AdminLayoutProps) {
           <button
             type="button"
             onClick={() => void signOut()}
-            className="flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs text-[#A5B0C0] hover:bg-rose-500/10 hover:text-rose-300 transition-colors text-left"
+            className="flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs text-[#BCB09A] hover:bg-rose-500/10 hover:text-rose-300 transition-colors text-left"
           >
             <LogOut className="w-3.5 h-3.5 shrink-0" />
             <span>Déconnexion</span>
@@ -217,7 +217,7 @@ export function AdminLayout({ title, children, actions }: AdminLayoutProps) {
   );
 
   return (
-    <div className="min-h-screen bg-[#101827] text-[#F4EEDF] flex">
+    <div className="min-h-screen bg-[#17130C] text-[#F4EEDF] flex">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block w-60 shrink-0 sticky top-0 h-screen">{sidebarContent}</aside>
 
@@ -235,7 +235,7 @@ export function AdminLayout({ title, children, actions }: AdminLayoutProps) {
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 h-16 px-4 sm:px-8 border-b border-[#D8B66E]/15 bg-[#101827]/95 backdrop-blur-md flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 h-16 px-4 sm:px-8 border-b border-[#D8B66E]/15 bg-[#17130C]/95 backdrop-blur-md flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -246,7 +246,7 @@ export function AdminLayout({ title, children, actions }: AdminLayoutProps) {
               <Menu className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-2 text-sm min-w-0">
-              <span className="hidden sm:inline text-[#A5B0C0] whitespace-nowrap">
+              <span className="hidden sm:inline text-[#BCB09A] whitespace-nowrap">
                 Administration /
               </span>
               <h1 className="font-semibold text-[#F4EEDF] truncate">{title}</h1>

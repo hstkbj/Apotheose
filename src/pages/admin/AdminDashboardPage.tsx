@@ -102,14 +102,14 @@ export function AdminDashboardPage() {
           <button
             type="button"
             onClick={() => void loadDashboard(selectedEventId)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#D8B66E]/25 text-xs font-medium text-[#F4EEDF] hover:bg-[#182438] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#D8B66E]/25 text-xs font-medium text-[#F4EEDF] hover:bg-[#241D12] whitespace-nowrap"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Actualiser</span>
           </button>
           <Link
             to="/admin/check-in"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#D8B66E] text-[#101827] text-xs font-semibold hover:bg-[#F0D9A3] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#D8B66E] text-[#17130C] text-xs font-semibold hover:bg-[#F0D9A3] whitespace-nowrap"
           >
             <QrCode className="w-3.5 h-3.5" />
             <span>Scanner un QR</span>
@@ -121,14 +121,14 @@ export function AdminDashboardPage() {
         {/* Filter + Quick actions */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3">
-            <label htmlFor="dash-event-filter" className="text-xs text-[#A5B0C0]">
+            <label htmlFor="dash-event-filter" className="text-xs text-[#BCB09A]">
               Événement :
             </label>
             <select
               id="dash-event-filter"
               value={selectedEventId}
               onChange={(e) => setSelectedEventId(e.target.value)}
-              className="rounded-lg bg-[#182438] border border-[#D8B66E]/25 px-3 py-2 text-sm text-[#F4EEDF] focus:border-[#D8B66E] focus:outline-none"
+              className="rounded-lg bg-[#241D12] border border-[#D8B66E]/25 px-3 py-2 text-sm text-[#F4EEDF] focus:border-[#D8B66E] focus:outline-none"
             >
               <option value="">Tous les événements</option>
               {data?.events.map((ev) => (
@@ -142,7 +142,7 @@ export function AdminDashboardPage() {
           <div className="flex flex-wrap items-center gap-2">
             <Link
               to="/admin/guests?action=new"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D8B66E]/30 bg-[#182438] text-xs font-medium text-[#F4EEDF] hover:border-[#D8B66E] whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D8B66E]/30 bg-[#241D12] text-xs font-medium text-[#F4EEDF] hover:border-[#D8B66E] whitespace-nowrap"
             >
               <UserPlus className="w-3.5 h-3.5 text-[#D8B66E]" />
               <span>Ajouter un invité</span>
@@ -150,7 +150,7 @@ export function AdminDashboardPage() {
             {isAdmin && (
               <Link
                 to="/admin/events?action=new"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D8B66E]/30 bg-[#182438] text-xs font-medium text-[#F4EEDF] hover:border-[#D8B66E] whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D8B66E]/30 bg-[#241D12] text-xs font-medium text-[#F4EEDF] hover:border-[#D8B66E] whitespace-nowrap"
               >
                 <CalendarPlus className="w-3.5 h-3.5 text-[#D8B66E]" />
                 <span>Nouvel événement</span>
@@ -158,7 +158,7 @@ export function AdminDashboardPage() {
             )}
             <Link
               to="/admin/guests"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D8B66E]/30 bg-[#182438] text-xs font-medium text-[#F4EEDF] hover:border-[#D8B66E] whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D8B66E]/30 bg-[#241D12] text-xs font-medium text-[#F4EEDF] hover:border-[#D8B66E] whitespace-nowrap"
             >
               <Users className="w-3.5 h-3.5 text-[#D8B66E]" />
               <span>Participants</span>
@@ -187,9 +187,9 @@ export function AdminDashboardPage() {
           ].map((kpi) => (
             <div
               key={kpi.label}
-              className="border border-[#D8B66E]/20 bg-[#182438] rounded-xl p-5"
+              className="border border-[#D8B66E]/20 bg-[#241D12] rounded-xl p-5"
             >
-              <p className="text-xs text-[#A5B0C0]">{kpi.label}</p>
+              <p className="text-xs text-[#BCB09A]">{kpi.label}</p>
               <p className={`mt-2 text-3xl font-semibold font-mono tabular-nums ${kpi.accent}`}>
                 {loading ? '—' : kpi.value}
               </p>
@@ -199,11 +199,11 @@ export function AdminDashboardPage() {
 
         {/* Charts */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 border border-[#D8B66E]/20 bg-[#182438] rounded-xl p-6">
+          <div className="lg:col-span-5 border border-[#D8B66E]/20 bg-[#241D12] rounded-xl p-6">
             <h2 className="text-sm font-semibold text-[#F4EEDF] mb-1">
               Répartition des présences
             </h2>
-            <p className="text-xs text-[#A5B0C0] mb-5">Données réelles enregistrées</p>
+            <p className="text-xs text-[#BCB09A] mb-5">Données réelles enregistrées</p>
 
             {data && data.stats.totalGuests > 0 ? (
               <div className="h-64">
@@ -227,7 +227,7 @@ export function AdminDashboardPage() {
                     </Pie>
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#101827',
+                        backgroundColor: '#17130C',
                         border: '1px solid rgba(216,182,110,0.35)',
                         borderRadius: '8px',
                         color: '#F4EEDF',
@@ -236,7 +236,7 @@ export function AdminDashboardPage() {
                     />
                   </PieChart>
                 </ResponsiveContainer>
-                <div className="mt-2 flex flex-wrap justify-center gap-4 text-xs text-[#A5B0C0]">
+                <div className="mt-2 flex flex-wrap justify-center gap-4 text-xs text-[#BCB09A]">
                   {data.statusDistribution.map((s) => (
                     <span key={s.name} className="inline-flex items-center gap-1.5 tabular-nums">
                       <span
@@ -251,7 +251,7 @@ export function AdminDashboardPage() {
                 </div>
               </div>
             ) : (
-              <div className="h-64 flex flex-col items-center justify-center text-center text-sm text-[#A5B0C0] gap-3">
+              <div className="h-64 flex flex-col items-center justify-center text-center text-sm text-[#BCB09A] gap-3">
                 <p>Aucune inscription enregistrée pour l’instant.</p>
                 <Link
                   to="/admin/guests?action=new"
@@ -263,11 +263,11 @@ export function AdminDashboardPage() {
             )}
           </div>
 
-          <div className="lg:col-span-7 border border-[#D8B66E]/20 bg-[#182438] rounded-xl p-6">
+          <div className="lg:col-span-7 border border-[#D8B66E]/20 bg-[#241D12] rounded-xl p-6">
             <h2 className="text-sm font-semibold text-[#F4EEDF] mb-1">
               Inscriptions par événement
             </h2>
-            <p className="text-xs text-[#A5B0C0] mb-5">
+            <p className="text-xs text-[#BCB09A] mb-5">
               {data?.stats.totalEvents ?? 0} événement(s) · {data?.stats.publishedEvents ?? 0}{' '}
               publié(s) · {data?.stats.unreadMessages ?? 0} message(s) non traité(s)
             </p>
@@ -279,17 +279,17 @@ export function AdminDashboardPage() {
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(165,176,192,0.12)" />
                     <XAxis
                       dataKey="title"
-                      stroke="#A5B0C0"
-                      tick={{ fontSize: 12, fill: '#A5B0C0' }}
+                      stroke="#BCB09A"
+                      tick={{ fontSize: 12, fill: '#BCB09A' }}
                     />
                     <YAxis
                       allowDecimals={false}
-                      stroke="#A5B0C0"
-                      tick={{ fontSize: 12, fill: '#A5B0C0' }}
+                      stroke="#BCB09A"
+                      tick={{ fontSize: 12, fill: '#BCB09A' }}
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#101827',
+                        backgroundColor: '#17130C',
                         border: '1px solid rgba(216,182,110,0.35)',
                         borderRadius: '8px',
                         color: '#F4EEDF',
@@ -303,7 +303,7 @@ export function AdminDashboardPage() {
                 </ResponsiveContainer>
               </div>
             ) : (
-              <div className="h-64 flex items-center justify-center text-sm text-[#A5B0C0]">
+              <div className="h-64 flex items-center justify-center text-sm text-[#BCB09A]">
                 Aucun événement disponible.
               </div>
             )}
@@ -312,7 +312,7 @@ export function AdminDashboardPage() {
 
         {/* Recent Lists */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="border border-[#D8B66E]/20 bg-[#182438] rounded-xl overflow-hidden">
+          <div className="border border-[#D8B66E]/20 bg-[#241D12] rounded-xl overflow-hidden">
             <div className="px-6 py-4 border-b border-[#D8B66E]/15 flex items-center justify-between">
               <h2 className="text-sm font-semibold text-[#F4EEDF]">Dernières inscriptions</h2>
               <Link to="/admin/guests" className="text-xs text-[#D8B66E] hover:underline">
@@ -330,7 +330,7 @@ export function AdminDashboardPage() {
                       <p className="font-medium text-[#F4EEDF] truncate">
                         {g.firstName} {g.lastName}
                       </p>
-                      <p className="text-xs text-[#A5B0C0] truncate">
+                      <p className="text-xs text-[#BCB09A] truncate">
                         {g.phone} · {g.eventTitle} · {g.passCode}
                       </p>
                     </div>
@@ -346,7 +346,7 @@ export function AdminDashboardPage() {
                       >
                         {getStatusLabel(g.attendanceStatus)}
                       </p>
-                      <p className="text-[11px] text-[#A5B0C0] tabular-nums">
+                      <p className="text-[11px] text-[#BCB09A] tabular-nums">
                         {formatDateTime(g.registeredAt)}
                       </p>
                     </div>
@@ -354,13 +354,13 @@ export function AdminDashboardPage() {
                 ))}
               </div>
             ) : (
-              <div className="px-6 py-10 text-center text-sm text-[#A5B0C0]">
+              <div className="px-6 py-10 text-center text-sm text-[#BCB09A]">
                 Aucune inscription récente.
               </div>
             )}
           </div>
 
-          <div className="border border-[#D8B66E]/20 bg-[#182438] rounded-xl overflow-hidden">
+          <div className="border border-[#D8B66E]/20 bg-[#241D12] rounded-xl overflow-hidden">
             <div className="px-6 py-4 border-b border-[#D8B66E]/15 flex items-center justify-between">
               <h2 className="text-sm font-semibold text-[#F4EEDF]">Derniers contrôles</h2>
               <Link to="/admin/check-in" className="text-xs text-[#D8B66E] hover:underline">
@@ -378,7 +378,7 @@ export function AdminDashboardPage() {
                       <p className="font-medium text-[#F4EEDF] truncate">
                         {log.firstName} {log.lastName}
                       </p>
-                      <p className="text-xs text-[#A5B0C0] truncate">
+                      <p className="text-xs text-[#BCB09A] truncate">
                         Par {log.performedByName} · {log.eventTitle}
                       </p>
                     </div>
@@ -394,7 +394,7 @@ export function AdminDashboardPage() {
                       >
                         {getStatusLabel(log.newStatus)}
                       </p>
-                      <p className="text-[11px] text-[#A5B0C0] tabular-nums">
+                      <p className="text-[11px] text-[#BCB09A] tabular-nums">
                         {formatDateTime(log.performedAt)}
                       </p>
                     </div>
@@ -402,7 +402,7 @@ export function AdminDashboardPage() {
                 ))}
               </div>
             ) : (
-              <div className="px-6 py-10 text-center text-sm text-[#A5B0C0]">
+              <div className="px-6 py-10 text-center text-sm text-[#BCB09A]">
                 Aucun contrôle de présence enregistré.
               </div>
             )}

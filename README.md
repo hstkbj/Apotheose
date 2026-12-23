@@ -160,3 +160,19 @@ Le fichier `vercel.json` configure le build Vite, le routage SPA et les routes `
 3. Configurez l’URL de production du site dans **Supabase → Authentication → URL Configuration**. N’exposez jamais le mot de passe PostgreSQL dans une variable `VITE_*`.
 4. Lancez le déploiement. Vercel exécute `npm ci` puis `npm run build`; les requêtes `/api/*` sont traitées par Express en fonction serverless.
 5. Créez dans **Supabase → Authentication → Users** le compte correspondant à `INITIAL_ADMIN_EMAIL`, puis connectez-vous sur `/admin`.
+
+---
+
+## 9. E-mails (billets QR Code et accès des administrateurs)
+
+Variables à ajouter sur le serveur (Vercel → Settings → Environment Variables), puis redéployer :
+
+| Variable | Valeur |
+| --- | --- |
+| `SUPABASE_SECRET_KEY` | Supabase → Project Settings → API Keys (clé secrète). Jamais préfixée par `VITE_`. |
+| `SMTP_HOST` / `SMTP_PORT` | `smtp.gmail.com` / `465` pour Gmail |
+| `SMTP_USER` / `SMTP_PASSWORD` | adresse Gmail et **mot de passe d'application** (validation en deux étapes requise) |
+| `MAIL_FROM` | `SpiritGrowth <adresse@gmail.com>` |
+| `APP_URL` | adresse publique du site, utilisée dans les liens des e-mails |
+
+Exécutez aussi `supabase/migrations/002_protection_et_textes.sql` dans le SQL Editor.

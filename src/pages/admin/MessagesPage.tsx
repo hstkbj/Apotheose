@@ -76,19 +76,19 @@ export function MessagesPage() {
       <div className="space-y-6">
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative flex-1 min-w-[220px] max-w-sm">
-            <Search className="w-4 h-4 text-[#A5B0C0] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#BCB09A] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="search"
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Rechercher un message..."
-              className="w-full rounded-lg bg-[#182438] border border-[#D8B66E]/20 pl-9 pr-3 py-2 text-sm text-[#F4EEDF]"
+              className="w-full rounded-lg bg-[#241D12] border border-[#D8B66E]/20 pl-9 pr-3 py-2 text-sm text-[#F4EEDF]"
             />
           </div>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="rounded-lg bg-[#182438] border border-[#D8B66E]/20 px-3 py-2 text-sm text-[#F4EEDF]"
+            className="rounded-lg bg-[#241D12] border border-[#D8B66E]/20 px-3 py-2 text-sm text-[#F4EEDF]"
           >
             <option value="">Tous les statuts</option>
             <option value="new">Nouveaux</option>
@@ -97,9 +97,9 @@ export function MessagesPage() {
         </div>
 
         {loading ? (
-          <p className="py-12 text-center text-sm text-[#A5B0C0]">Chargement des messages...</p>
+          <p className="py-12 text-center text-sm text-[#BCB09A]">Chargement des messages...</p>
         ) : messages.length === 0 ? (
-          <div className="border border-[#D8B66E]/20 bg-[#182438] rounded-xl p-12 text-center text-sm text-[#A5B0C0]">
+          <div className="border border-[#D8B66E]/20 bg-[#241D12] rounded-xl p-12 text-center text-sm text-[#BCB09A]">
             Aucun message reçu.
           </div>
         ) : (
@@ -107,12 +107,12 @@ export function MessagesPage() {
             {messages.map((m) => (
               <div
                 key={m.id}
-                className="border border-[#D8B66E]/20 bg-[#182438] rounded-xl p-5 sm:p-6 space-y-3"
+                className="border border-[#D8B66E]/20 bg-[#241D12] rounded-xl p-5 sm:p-6 space-y-3"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <h2 className="text-base font-semibold text-[#F4EEDF]">{m.name}</h2>
-                    <p className="text-xs text-[#A5B0C0] tabular-nums">
+                    <p className="text-xs text-[#BCB09A] tabular-nums">
                       {[m.phone, m.email, formatDateTime(m.createdAt)].filter(Boolean).join(' · ')}
                     </p>
                   </div>
@@ -133,7 +133,7 @@ export function MessagesPage() {
                   <button
                     type="button"
                     onClick={() => void toggleStatus(m)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D8B66E]/30 text-xs font-medium text-[#F4EEDF] hover:bg-[#101827]"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D8B66E]/30 text-xs font-medium text-[#F4EEDF] hover:bg-[#17130C]"
                   >
                     {m.status === 'handled' ? (
                       <>

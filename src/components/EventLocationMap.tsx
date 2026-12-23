@@ -32,7 +32,7 @@ export function EventLocationMap({
   return (
     <div className="flex flex-col h-full gap-3">
       <div
-        className={`relative w-full ${heightClass} rounded-xl overflow-hidden border border-[#D8B66E]/25 bg-[#182438]`}
+        className={`relative w-full ${heightClass} rounded-xl overflow-hidden border border-[#D8B66E]/25 bg-[#241D12]`}
       >
         <iframe
           title={`Localisation — ${venue}${address ? `, ${address}` : ''}`}
@@ -58,7 +58,7 @@ export function EventLocationMap({
           href={mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-[#A5B0C0] hover:text-[#F4EEDF] transition-colors"
+          className="inline-flex items-center gap-1.5 text-[#BCB09A] hover:text-[#F4EEDF] transition-colors"
         >
           <ExternalLink className="w-3.5 h-3.5 shrink-0" />
           <span>Voir sur Google Maps</span>

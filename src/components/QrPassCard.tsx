@@ -49,7 +49,7 @@ export function QrPassCard({
       margin: 2,
       errorCorrectionLevel: 'H',
       color: {
-        dark: '#101827',
+        dark: '#17130C',
         light: '#F4EEDF',
       },
     })
@@ -73,7 +73,7 @@ export function QrPassCard({
       if (!ctx) return;
 
       // Deep midnight card background
-      ctx.fillStyle = '#101827';
+      ctx.fillStyle = '#17130C';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       // Hairline gold frame
@@ -146,7 +146,7 @@ export function QrPassCard({
       ctx.font = '600 22px monospace';
       ctx.fillText(`RÉF. ${passCode}`, canvas.width / 2, 752);
 
-      ctx.fillStyle = '#A5B0C0';
+      ctx.fillStyle = '#BCB09A';
       ctx.font = '500 20px Montserrat, system-ui, sans-serif';
       ctx.fillText(
         `${formatEventDate(eventDate)} · ${formatStartTime(startTime)}`,
@@ -217,7 +217,7 @@ export function QrPassCard({
   });
 
   return (
-    <div className={`border border-[#D8B66E]/30 bg-[#182438] rounded-xl ${compact ? 'p-5' : 'p-6 sm:p-8'}`}>
+    <div className={`border border-[#D8B66E]/30 bg-[#241D12] rounded-xl ${compact ? 'p-5' : 'p-6 sm:p-8'}`}>
       <div className="flex flex-col items-center text-center">
         <p className="text-xs font-medium tracking-[0.18em] text-[#D8B66E] mb-1">
           Billet personnel d’accès
@@ -225,7 +225,7 @@ export function QrPassCard({
         <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#F4EEDF]">
           {firstName} {lastName}
         </h3>
-        <p className="mt-1 text-xs text-[#A5B0C0] font-mono tabular-nums">
+        <p className="mt-1 text-xs text-[#BCB09A] font-mono tabular-nums">
           Référence : {passCode}
         </p>
 
@@ -238,11 +238,11 @@ export function QrPassCard({
               referrerPolicy="no-referrer"
             />
           ) : (
-            <div className={`${compact ? 'w-44 h-44' : 'w-52 h-52'} bg-[#101827]/10 animate-pulse rounded`} />
+            <div className={`${compact ? 'w-44 h-44' : 'w-52 h-52'} bg-[#17130C]/10 animate-pulse rounded`} />
           )}
         </div>
 
-        <div className="mt-5 text-sm text-[#A5B0C0] space-y-1">
+        <div className="mt-5 text-sm text-[#BCB09A] space-y-1">
           <p className="text-[#F4EEDF] font-medium">{eventTitle} — {eventTheme}</p>
           <p>{formatEventDate(eventDate)} · {formatStartTime(startTime)}</p>
           <p>{venue}</p>
@@ -252,7 +252,7 @@ export function QrPassCard({
           <button
             type="button"
             onClick={handleDownload}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#D8B66E] text-[#101827] text-sm font-semibold hover:bg-[#F0D9A3] transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#D8B66E] text-[#17130C] text-sm font-semibold hover:bg-[#F0D9A3] transition-colors whitespace-nowrap"
           >
             <Download className="w-4 h-4 shrink-0" />
             <span>Télécharger le QR</span>
@@ -273,7 +273,7 @@ export function QrPassCard({
           <button
             type="button"
             onClick={handleShare}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#A5B0C0] hover:text-[#F4EEDF] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#BCB09A] hover:text-[#F4EEDF] transition-colors whitespace-nowrap"
           >
             <Share2 className="w-3.5 h-3.5 shrink-0" />
             <span>Partager le billet</span>
@@ -281,7 +281,7 @@ export function QrPassCard({
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#A5B0C0] hover:text-[#F4EEDF] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#BCB09A] hover:text-[#F4EEDF] transition-colors whitespace-nowrap"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" /> : <Copy className="w-3.5 h-3.5 shrink-0" />}
             <span>{copied ? 'Lien copié' : 'Copier le lien'}</span>

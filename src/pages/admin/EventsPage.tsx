@@ -253,7 +253,7 @@ export function EventsPage() {
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#D8B66E] text-[#101827] text-xs font-semibold hover:bg-[#F0D9A3] whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#D8B66E] text-[#17130C] text-xs font-semibold hover:bg-[#F0D9A3] whitespace-nowrap"
         >
           <Plus className="w-4 h-4" />
           <span>Nouvel événement</span>
@@ -262,16 +262,16 @@ export function EventsPage() {
     >
       <div className="space-y-6">
         {loading ? (
-          <div className="py-16 text-center text-sm text-[#A5B0C0]">
+          <div className="py-16 text-center text-sm text-[#BCB09A]">
             Chargement des événements...
           </div>
         ) : events.length === 0 ? (
-          <div className="border border-[#D8B66E]/20 bg-[#182438] rounded-xl p-12 text-center space-y-4">
-            <p className="text-sm text-[#A5B0C0]">Aucun événement créé pour le moment.</p>
+          <div className="border border-[#D8B66E]/20 bg-[#241D12] rounded-xl p-12 text-center space-y-4">
+            <p className="text-sm text-[#BCB09A]">Aucun événement créé pour le moment.</p>
             <button
               type="button"
               onClick={openCreate}
-              className="px-5 py-2.5 rounded-lg bg-[#D8B66E] text-[#101827] text-sm font-semibold"
+              className="px-5 py-2.5 rounded-lg bg-[#D8B66E] text-[#17130C] text-sm font-semibold"
             >
               Créer le premier événement
             </button>
@@ -281,9 +281,9 @@ export function EventsPage() {
             {events.map((ev) => (
               <div
                 key={ev.id}
-                className="border border-[#D8B66E]/20 bg-[#182438] rounded-xl overflow-hidden flex flex-col"
+                className="border border-[#D8B66E]/20 bg-[#241D12] rounded-xl overflow-hidden flex flex-col"
               >
-                <div className="h-44 bg-[#101827] relative overflow-hidden">
+                <div className="h-44 bg-[#17130C] relative overflow-hidden">
                   {ev.coverImage ? (
                     <img
                       src={ev.coverImage}
@@ -292,12 +292,12 @@ export function EventsPage() {
                       referrerPolicy="no-referrer"
                     />
                   ) : null}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#182438] via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#241D12] via-transparent to-transparent" />
                 </div>
 
                 <div className="p-6 flex-1 flex flex-col justify-between gap-5">
                   <div>
-                    <div className="flex items-center justify-between gap-2 text-xs text-[#A5B0C0]">
+                    <div className="flex items-center justify-between gap-2 text-xs text-[#BCB09A]">
                       <span>
                         {STATUS_LABEL[ev.status] || ev.status} · {formatEventDate(ev.eventDate)} ·{' '}
                         <span className="tabular-nums">{formatStartTime(ev.startTime)}</span>
@@ -307,32 +307,32 @@ export function EventsPage() {
                       {ev.title}
                     </h2>
                     <p className="text-sm text-[#D8B66E] italic">{ev.theme}</p>
-                    <p className="mt-2 text-xs text-[#A5B0C0]">{ev.venue}</p>
+                    <p className="mt-2 text-xs text-[#BCB09A]">{ev.venue}</p>
 
                     <div className="mt-4 pt-4 border-t border-[#D8B66E]/15 grid grid-cols-4 gap-2 text-center">
                       <div>
                         <p className="font-mono tabular-nums text-lg font-semibold text-[#F4EEDF]">
                           {ev.guestTotal ?? 0}
                         </p>
-                        <p className="text-[11px] text-[#A5B0C0]">Inscrits</p>
+                        <p className="text-[11px] text-[#BCB09A]">Inscrits</p>
                       </div>
                       <div>
                         <p className="font-mono tabular-nums text-lg font-semibold text-emerald-400">
                           {ev.presentTotal ?? 0}
                         </p>
-                        <p className="text-[11px] text-[#A5B0C0]">Présents</p>
+                        <p className="text-[11px] text-[#BCB09A]">Présents</p>
                       </div>
                       <div>
                         <p className="font-mono tabular-nums text-lg font-semibold text-[#D8B66E]">
                           {ev.registeredTotal ?? 0}
                         </p>
-                        <p className="text-[11px] text-[#A5B0C0]">Attente</p>
+                        <p className="text-[11px] text-[#BCB09A]">Attente</p>
                       </div>
                       <div>
                         <p className="font-mono tabular-nums text-lg font-semibold text-rose-400">
                           {ev.absentTotal ?? 0}
                         </p>
-                        <p className="text-[11px] text-[#A5B0C0]">Absents</p>
+                        <p className="text-[11px] text-[#BCB09A]">Absents</p>
                       </div>
                     </div>
                   </div>
@@ -341,7 +341,7 @@ export function EventsPage() {
                     <button
                       type="button"
                       onClick={() => openEdit(ev)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#D8B66E] text-[#101827] text-xs font-semibold hover:bg-[#F0D9A3]"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#D8B66E] text-[#17130C] text-xs font-semibold hover:bg-[#F0D9A3]"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                       <span>Modifier</span>
@@ -349,7 +349,7 @@ export function EventsPage() {
                     <button
                       type="button"
                       onClick={() => void togglePublish(ev)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D8B66E]/30 text-xs font-medium text-[#F4EEDF] hover:bg-[#101827]"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D8B66E]/30 text-xs font-medium text-[#F4EEDF] hover:bg-[#17130C]"
                     >
                       {ev.status === 'published' ? (
                         <>
@@ -382,7 +382,7 @@ export function EventsPage() {
       {/* CREATE / EDIT MODAL */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 overflow-y-auto">
-          <div className="w-full max-w-3xl bg-[#101827] border border-[#D8B66E]/30 rounded-xl p-6 my-8 max-h-[92vh] overflow-y-auto">
+          <div className="w-full max-w-3xl bg-[#17130C] border border-[#D8B66E]/30 rounded-xl p-6 my-8 max-h-[92vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-6">
               <h2 className="font-display text-3xl font-semibold text-[#F4EEDF]">
                 {form.id ? 'Modifier l’événement' : 'Créer un événement'}
@@ -390,7 +390,7 @@ export function EventsPage() {
               <button
                 type="button"
                 onClick={closeModal}
-                className="p-1.5 text-[#A5B0C0] hover:text-[#F4EEDF]"
+                className="p-1.5 text-[#BCB09A] hover:text-[#F4EEDF]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -411,7 +411,7 @@ export function EventsPage() {
                         slug: prev.id ? prev.slug : slugify(title),
                       }));
                     }}
-                    className="w-full rounded-lg bg-[#182438] border border-[#A5B0C0]/25 px-3 py-2 text-sm text-[#F4EEDF]"
+                    className="w-full rounded-lg bg-[#241D12] border border-[#BCB09A]/25 px-3 py-2 text-sm text-[#F4EEDF]"
                   />
                 </div>
                 <div>
@@ -420,7 +420,7 @@ export function EventsPage() {
                     required
                     value={form.theme}
                     onChange={(e) => setForm((p) => ({ ...p, theme: e.target.value }))}
-                    className="w-full rounded-lg bg-[#182438] border border-[#A5B0C0]/25 px-3 py-2 text-sm text-[#F4EEDF]"
+                    className="w-full rounded-lg bg-[#241D12] border border-[#BCB09A]/25 px-3 py-2 text-sm text-[#F4EEDF]"
                   />
                 </div>
               </div>
@@ -432,7 +432,7 @@ export function EventsPage() {
                     required
                     value={form.slug}
                     onChange={(e) => setForm((p) => ({ ...p, slug: slugify(e.target.value) }))}
-                    className="w-full rounded-lg bg-[#182438] border border-[#A5B0C0]/25 px-3 py-2 text-sm text-[#F4EEDF] font-mono"
+                    className="w-full rounded-lg bg-[#241D12] border border-[#BCB09A]/25 px-3 py-2 text-sm text-[#F4EEDF] font-mono"
                   />
                 </div>
                 <div>
@@ -442,7 +442,7 @@ export function EventsPage() {
                     required
                     value={form.eventDate}
                     onChange={(e) => setForm((p) => ({ ...p, eventDate: e.target.value }))}
-                    className="w-full rounded-lg bg-[#182438] border border-[#A5B0C0]/25 px-3 py-2 text-sm text-[#F4EEDF]"
+                    className="w-full rounded-lg bg-[#241D12] border border-[#BCB09A]/25 px-3 py-2 text-sm text-[#F4EEDF]"
                   />
                 </div>
                 <div>
@@ -452,7 +452,7 @@ export function EventsPage() {
                     required
                     value={form.startTime}
                     onChange={(e) => setForm((p) => ({ ...p, startTime: e.target.value }))}
-                    className="w-full rounded-lg bg-[#182438] border border-[#A5B0C0]/25 px-3 py-2 text-sm text-[#F4EEDF]"
+                    className="w-full rounded-lg bg-[#241D12] border border-[#BCB09A]/25 px-3 py-2 text-sm text-[#F4EEDF]"
                   />
                 </div>
               </div>
@@ -465,7 +465,7 @@ export function EventsPage() {
                   <input
                     value={form.subtitle}
                     onChange={(e) => setForm((p) => ({ ...p, subtitle: e.target.value }))}
-                    className="w-full rounded-lg bg-[#182438] border border-[#A5B0C0]/25 px-3 py-2 text-sm text-[#F4EEDF]"
+                    className="w-full rounded-lg bg-[#241D12] border border-[#BCB09A]/25 px-3 py-2 text-sm text-[#F4EEDF]"
                   />
                 </div>
                 <div>
@@ -478,7 +478,7 @@ export function EventsPage() {
                         status: e.target.value as EventFormState['status'],
                       }))
                     }
-                    className="w-full rounded-lg bg-[#182438] border border-[#A5B0C0]/25 px-3 py-2 text-sm text-[#F4EEDF]"
+                    className="w-full rounded-lg bg-[#241D12] border border-[#BCB09A]/25 px-3 py-2 text-sm text-[#F4EEDF]"
                   >
                     <option value="draft">Brouillon</option>
                     <option value="published">Publié</option>
@@ -496,7 +496,7 @@ export function EventsPage() {
                   required
                   value={form.description}
                   onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
-                  className="w-full rounded-lg bg-[#182438] border border-[#A5B0C0]/25 px-3 py-2 text-sm text-[#F4EEDF]"
+                  className="w-full rounded-lg bg-[#241D12] border border-[#BCB09A]/25 px-3 py-2 text-sm text-[#F4EEDF]"
                 />
               </div>
 
@@ -508,7 +508,7 @@ export function EventsPage() {
                   rows={3}
                   value={form.themeDescription}
                   onChange={(e) => setForm((p) => ({ ...p, themeDescription: e.target.value }))}
-                  className="w-full rounded-lg bg-[#182438] border border-[#A5B0C0]/25 px-3 py-2 text-sm text-[#F4EEDF]"
+                  className="w-full rounded-lg bg-[#241D12] border border-[#BCB09A]/25 px-3 py-2 text-sm text-[#F4EEDF]"
                 />
               </div>
 
@@ -519,7 +519,7 @@ export function EventsPage() {
                     required
                     value={form.venue}
                     onChange={(e) => setForm((p) => ({ ...p, venue: e.target.value }))}
-                    className="w-full rounded-lg bg-[#182438] border border-[#A5B0C0]/25 px-3 py-2 text-sm text-[#F4EEDF]"
+                    className="w-full rounded-lg bg-[#241D12] border border-[#BCB09A]/25 px-3 py-2 text-sm text-[#F4EEDF]"
                   />
                 </div>
                 <div>
@@ -528,7 +528,7 @@ export function EventsPage() {
                     required
                     value={form.address}
                     onChange={(e) => setForm((p) => ({ ...p, address: e.target.value }))}
-                    className="w-full rounded-lg bg-[#182438] border border-[#A5B0C0]/25 px-3 py-2 text-sm text-[#F4EEDF]"
+                    className="w-full rounded-lg bg-[#241D12] border border-[#BCB09A]/25 px-3 py-2 text-sm text-[#F4EEDF]"
                   />
                 </div>
               </div>
@@ -541,81 +541,8 @@ export function EventsPage() {
                   rows={3}
                   value={form.directionsText}
                   onChange={(e) => setForm((p) => ({ ...p, directionsText: e.target.value }))}
-                  className="w-full rounded-lg bg-[#182438] border border-[#A5B0C0]/25 px-3 py-2 text-sm text-[#F4EEDF]"
+                  className="w-full rounded-lg bg-[#241D12] border border-[#BCB09A]/25 px-3 py-2 text-sm text-[#F4EEDF]"
                 />
-              </div>
-
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <label className="text-xs font-medium text-[#F0D9A3]">Programme</label>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setForm((p) => ({
-                        ...p,
-                        programme: [...p.programme, { time: '', title: '', description: '' }],
-                      }))
-                    }
-                    className="text-xs text-[#D8B66E] hover:underline"
-                  >
-                    + Ajouter une étape
-                  </button>
-                </div>
-                {form.programme.map((item, idx) => (
-                  <div key={idx} className="grid grid-cols-12 gap-2 items-start">
-                    <input
-                      placeholder="15:00"
-                      value={item.time}
-                      onChange={(e) =>
-                        setForm((p) => ({
-                          ...p,
-                          programme: p.programme.map((it, i) =>
-                            i === idx ? { ...it, time: e.target.value } : it,
-                          ),
-                        }))
-                      }
-                      className="col-span-3 sm:col-span-2 rounded-lg bg-[#182438] border border-[#A5B0C0]/25 px-2.5 py-2 text-xs text-[#F4EEDF] font-mono"
-                    />
-                    <input
-                      placeholder="Titre"
-                      value={item.title}
-                      onChange={(e) =>
-                        setForm((p) => ({
-                          ...p,
-                          programme: p.programme.map((it, i) =>
-                            i === idx ? { ...it, title: e.target.value } : it,
-                          ),
-                        }))
-                      }
-                      className="col-span-8 sm:col-span-4 rounded-lg bg-[#182438] border border-[#A5B0C0]/25 px-2.5 py-2 text-xs text-[#F4EEDF]"
-                    />
-                    <input
-                      placeholder="Description"
-                      value={item.description}
-                      onChange={(e) =>
-                        setForm((p) => ({
-                          ...p,
-                          programme: p.programme.map((it, i) =>
-                            i === idx ? { ...it, description: e.target.value } : it,
-                          ),
-                        }))
-                      }
-                      className="col-span-11 sm:col-span-5 rounded-lg bg-[#182438] border border-[#A5B0C0]/25 px-2.5 py-2 text-xs text-[#F4EEDF]"
-                    />
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setForm((p) => ({
-                          ...p,
-                          programme: p.programme.filter((_, i) => i !== idx),
-                        }))
-                      }
-                      className="col-span-1 p-2 text-[#A5B0C0] hover:text-rose-400"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                ))}
               </div>
 
               <div className="space-y-2">
@@ -627,9 +554,9 @@ export function EventsPage() {
                     value={form.coverImage.startsWith('data:') ? '' : form.coverImage}
                     onChange={(e) => setForm((p) => ({ ...p, coverImage: e.target.value }))}
                     placeholder="/src/assets/images/... ou https://..."
-                    className="flex-1 rounded-lg bg-[#182438] border border-[#A5B0C0]/25 px-3 py-2 text-sm text-[#F4EEDF]"
+                    className="flex-1 rounded-lg bg-[#241D12] border border-[#BCB09A]/25 px-3 py-2 text-sm text-[#F4EEDF]"
                   />
-                  <label className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-[#D8B66E]/35 text-xs font-medium text-[#F0D9A3] cursor-pointer hover:bg-[#182438] whitespace-nowrap">
+                  <label className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-[#D8B66E]/35 text-xs font-medium text-[#F0D9A3] cursor-pointer hover:bg-[#241D12] whitespace-nowrap">
                     <Upload className="w-3.5 h-3.5" />
                     <span>Choisir un fichier</span>
                     <input
@@ -650,7 +577,7 @@ export function EventsPage() {
                   <input
                     value={form.phonePrimary}
                     onChange={(e) => setForm((p) => ({ ...p, phonePrimary: e.target.value }))}
-                    className="w-full rounded-lg bg-[#182438] border border-[#A5B0C0]/25 px-3 py-2 text-sm text-[#F4EEDF] tabular-nums"
+                    className="w-full rounded-lg bg-[#241D12] border border-[#BCB09A]/25 px-3 py-2 text-sm text-[#F4EEDF] tabular-nums"
                   />
                 </div>
                 <div>
@@ -660,7 +587,7 @@ export function EventsPage() {
                   <input
                     value={form.phoneSecondary}
                     onChange={(e) => setForm((p) => ({ ...p, phoneSecondary: e.target.value }))}
-                    className="w-full rounded-lg bg-[#182438] border border-[#A5B0C0]/25 px-3 py-2 text-sm text-[#F4EEDF] tabular-nums"
+                    className="w-full rounded-lg bg-[#241D12] border border-[#BCB09A]/25 px-3 py-2 text-sm text-[#F4EEDF] tabular-nums"
                   />
                 </div>
               </div>
@@ -669,14 +596,14 @@ export function EventsPage() {
                 <button
                   type="button"
                   onClick={closeModal}
-                  className="px-5 py-2.5 rounded-lg border border-[#A5B0C0]/30 text-sm text-[#F4EEDF]"
+                  className="px-5 py-2.5 rounded-lg border border-[#BCB09A]/30 text-sm text-[#F4EEDF]"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-6 py-2.5 rounded-lg bg-[#D8B66E] text-[#101827] text-sm font-semibold hover:bg-[#F0D9A3] disabled:opacity-60"
+                  className="px-6 py-2.5 rounded-lg bg-[#D8B66E] text-[#17130C] text-sm font-semibold hover:bg-[#F0D9A3] disabled:opacity-60"
                 >
                   {saving ? 'Enregistrement...' : 'Enregistrer'}
                 </button>

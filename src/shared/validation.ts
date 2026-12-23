@@ -1,11 +1,25 @@
 import { z } from 'zod';
 
+/** Forme canonique : numéro béninois à 10 chiffres, sans indicatif (+229 / 00229). */
 export function normalizePhone(raw: string): string {
-  const digits = raw.replace(/\D/g, '');
-  // Benin phone numbers often start with 01 or 229; keep canonical digits for dedup
-  if (digits.startsWith('00229')) return digits.slice(2);
-  if (digits.startsWith('229') && digits.length >= 11) return digits;
-  return digits;
+  let digits = raw.replace(/\D/g, '');
+  if (digits.startsWith('00229')) digits = digits.slice(5);
+  else if (digits.startsWith('229') && digits.length >= 11) digits = digits.slice(3);
+  // Anciens numéros à 8 chiffres : préfixe 01 ajouté au Bénin fin 2024
+  return digits.length === 8 ? `01${digits}` : digits;
+}
+
+/** Toutes les formes sous lesquelles ce numéro a pu être enregistré auparavant. */
+export function phoneVariants(raw: string): string[] {
+  const local = normalizePhone(raw);
+  const bases = local.length === 10 && local.startsWith('01') ? [local, local.slice(2)] : [local];
+  return bases.flatMap((n) => [n, `229${n}`]);
+}
+
+/** Ne garde que les champs réellement envoyés : évite que les valeurs par défaut de Zod écrasent la base. */
+export function pickProvided<T extends object>(parsed: T, body: unknown): Partial<T> {
+  const sent = new Set(Object.keys((body ?? {}) as object));
+  return Object.fromEntries(Object.entries(parsed).filter(([k]) => sent.has(k))) as Partial<T>;
 }
 
 export function isValidSafeUrl(value: string): boolean {
@@ -51,10 +65,9 @@ export const guestRegistrationSchema = z.object({
   email: z
     .string()
     .trim()
+    .min(1, 'L’adresse e-mail est requise pour recevoir votre QR Code.')
     .email('Adresse e-mail invalide.')
-    .max(120)
-    .optional()
-    .or(z.literal('')),
+    .max(120),
   consentAccepted: z.literal(true, {
     error: 'Vous devez accepter l’utilisation de vos informations pour l’événement.',
   }),

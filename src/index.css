@@ -1,21 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-midnight: #101827;
-  --color-deep: #182438;
+  --color-midnight: #17130C;
+  --color-deep: #241D12;
   --color-gold: #D8B66E;
   --color-gold-light: #F0D9A3;
   --color-ivory: #F4EEDF;
-  --color-mist: #A5B0C0;
+  --color-mist: #BCB09A;
   --font-display: "Montserrat", system-ui, -apple-system, sans-serif;
   --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-poster: "Oswald", "Arial Narrow", sans-serif;
+  --font-theme: "Cormorant Garamond", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #101827;
+    background-color: #17130C;
     color: #F4EEDF;
     scroll-behavior: smooth;
   }
@@ -23,7 +25,7 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: #101827;
+    background-color: #17130C;
     color: #F4EEDF;
     overflow-x: hidden;
   }
@@ -57,7 +59,7 @@
 
 /* Custom SweetAlert2 styling aligned with SpiritGrowth palette */
 .swal2-popup.sg-swal {
-  background: #182438 !important;
+  background: #241D12 !important;
   color: #F4EEDF !important;
   border: 1px solid rgba(216, 182, 110, 0.28) !important;
   border-radius: 12px !important;
@@ -71,13 +73,13 @@
 }
 
 .swal2-html-container.sg-swal-html {
-  color: #A5B0C0 !important;
+  color: #BCB09A !important;
   font-size: 0.925rem !important;
 }
 
 .swal2-confirm.sg-swal-confirm {
   background: #D8B66E !important;
-  color: #101827 !important;
+  color: #17130C !important;
   font-weight: 600 !important;
   border-radius: 8px !important;
   padding: 0.625rem 1.25rem !important;
@@ -86,7 +88,7 @@
 .swal2-cancel.sg-swal-cancel {
   background: transparent !important;
   color: #F4EEDF !important;
-  border: 1px solid rgba(165, 176, 192, 0.35) !important;
+  border: 1px solid rgba(188, 176, 154, 0.35) !important;
   border-radius: 8px !important;
   padding: 0.625rem 1.25rem !important;
 }
