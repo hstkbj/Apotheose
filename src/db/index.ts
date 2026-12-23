@@ -24,7 +24,9 @@ function getPoolConfig() {
       : sslSetting === 'false' || sslSetting === '0'
       ? false
       : { rejectUnauthorized: false },
-    max: 10,
+    // Sur Vercel, chaque instance a son propre pool : peu de connexions, libérées vite
+    max: process.env['VERCEL'] ? 3 : 10,
+    idleTimeoutMillis: process.env['VERCEL'] ? 5000 : 30000,
     connectionTimeoutMillis: 15000,
   };
 }
