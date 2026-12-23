@@ -29,12 +29,38 @@ function siteUrl(): string {
 const esc = (value: string) =>
   value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-function layout(body: string): string {
-  return `<div style="background:#17130c;padding:24px 12px;font-family:Arial,Helvetica,sans-serif">
-<div style="max-width:520px;margin:auto;background:#241d12;border:1px solid #6b5a36;border-radius:12px;padding:28px;color:#f4eedf;line-height:1.55">
-<p style="margin:0 0 18px;color:#d8b66e;font-weight:bold;letter-spacing:2px">SPIRITGROWTH</p>
-${body}
-</div></div>`;
+const FONT = "font-family:'Helvetica Neue',Helvetica,Arial,sans-serif";
+const SERIF = "font-family:Georgia,'Times New Roman',serif";
+
+/** Mise en page en tableaux avec styles en ligne : compatible Gmail, Outlook et mobiles. */
+function layout(o: { preheader: string; banner?: string; content: string; footer: string }): string {
+  return `<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
+<body style="margin:0;padding:0;background:#f3efe6">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(o.preheader)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3efe6"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e6dfcf">
+<tr><td align="center" style="background:#17130c;padding:20px;${FONT};font-size:14px;font-weight:bold;letter-spacing:5px;color:#d8b66e">SPIRITGROWTH</td></tr>
+${o.banner ? `<tr><td style="background:#17130c"><img src="${esc(o.banner)}" width="600" alt="L’Apothéose" style="display:block;width:100%;height:auto;border:0;${SERIF};font-size:28px;color:#f0d9a3;text-align:center"></td></tr>` : ''}
+<tr><td style="padding:32px 28px;${FONT};font-size:15px;line-height:1.65;color:#2b261c">${o.content}</td></tr>
+<tr><td align="center" style="background:#faf8f3;border-top:1px solid #e6dfcf;padding:20px 28px;${FONT};font-size:12px;line-height:1.7;color:#7a7263">${o.footer}<br>Le chemin, la vérité, la vie · Méditons chaque jour</td></tr>
+</table>
+</td></tr></table>
+</body></html>`;
+}
+
+const button = (href: string, label: string) =>
+  `<table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:26px auto"><tr><td style="border-radius:30px;background:#17130c"><a href="${esc(href)}" style="display:inline-block;padding:14px 30px;${FONT};font-size:15px;font-weight:bold;color:#f0d9a3;text-decoration:none">${esc(label)}</a></td></tr></table>`;
+
+const row = (label: string, value: string) =>
+  `<tr><td valign="top" width="90" style="padding:8px 0;border-bottom:1px solid #eee8da;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#96702a">${label}</td><td style="padding:8px 0;border-bottom:1px solid #eee8da;font-size:15px;color:#2b261c">${value}</td></tr>`;
+
+/** Si MAIL_FROM ne contient qu'un nom, l'adresse SMTP_USER est ajoutée. */
+function sender() {
+  const from = process.env['MAIL_FROM']?.trim().replace(/^["']|["']$/g, '');
+  const user = process.env['SMTP_USER']!;
+  if (!from) return { name: 'SpiritGrowth', address: user };
+  return from.includes('@') ? from : { name: from, address: user };
 }
 
 /** Traduit l'erreur SMTP en explication, suivie du message exact du serveur. */
@@ -61,7 +87,7 @@ async function send(options: SendMailOptions): Promise<string | null> {
   }
   try {
     await transport().sendMail({
-      from: process.env['MAIL_FROM'] || process.env['SMTP_USER'],
+      from: sender(),
       ...options,
     });
     return null;
@@ -78,7 +104,17 @@ interface TicketEmail {
   lastName: string;
   passCode: string;
   token: string;
-  event: { title: string; theme: string; eventDate: string; startTime: string; venue: string; address: string };
+  event: {
+    title: string;
+    theme: string;
+    eventDate: string;
+    startTime: string;
+    venue: string;
+    address: string;
+    directions?: string[] | null;
+    phonePrimary?: string | null;
+    phoneSecondary?: string | null;
+  };
 }
 
 export async function sendTicketEmail(t: TicketEmail): Promise<boolean> {
@@ -107,14 +143,36 @@ export async function sendTicketEmail(t: TicketEmail): Promise<boolean> {
       'Votre QR Code est en pièce jointe. Téléchargez-le et présentez-le à l’entrée.',
       link,
     ].join('\n'),
-    html: layout(`<p>Bonjour ${esc(t.firstName)} ${esc(t.lastName)},</p>
-<p>Votre inscription à <b>${esc(event.title)}</b> — ${esc(event.theme)} — est confirmée.</p>
-<p>${esc(date)} à ${esc(time)}<br>${esc(event.venue)}<br>${esc(event.address)}</p>
-<p style="text-align:center"><img src="cid:qr" width="260" height="260" alt="Votre QR Code" style="background:#fff;border-radius:8px"></p>
-<p style="text-align:center;font-family:monospace;color:#d8b66e">${esc(t.passCode)}</p>
-<p>Téléchargez le QR Code joint à ce message et présentez-le à l’entrée. Il est personnel.</p>
-${link ? `<p><a href="${esc(link)}" style="color:#f0d9a3">Voir mon billet en ligne</a></p>` : ''}
-<p style="color:#d8b66e">Ne viens pas seul(e) !</p>`),
+    html: layout({
+      preheader: `Votre place est réservée : ${date} à ${time}. Votre QR Code d’entrée est à l’intérieur.`,
+      banner: base && /apoth/i.test(event.title) ? `${base}/email-banniere.jpg` : undefined,
+      content: `<p style="margin:0 0 4px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#96702a">Inscription confirmée</p>
+<h1 style="margin:0;${SERIF};font-size:30px;line-height:1.2;color:#17130c">${esc(event.title)}</h1>
+<p style="margin:4px 0 22px;${SERIF};font-style:italic;font-size:19px;color:#96702a">${esc(event.theme)}</p>
+<p style="margin:0 0 18px">Bonjour <b>${esc(t.firstName)}</b>,<br>Nous avons le plaisir de vous confirmer votre place. Voici tout ce qu’il vous faut pour le jour J.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+${row('Date', esc(date.charAt(0).toUpperCase() + date.slice(1)))}
+${row('Heure', esc(time))}
+${row('Lieu', `<b>${esc(event.venue)}</b><br><span style="color:#7a7263;font-size:13px">${esc(event.address)}</span>`)}
+</table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:26px;border:2px dashed #d8b66e;border-radius:14px;background:#fdfbf6"><tr><td align="center" style="padding:24px 16px">
+<p style="margin:0 0 12px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#96702a">Votre billet d’entrée</p>
+<img src="cid:qr" width="230" height="230" alt="Votre QR Code (joint à ce message)" style="display:block;border:0;background:#ffffff">
+<p style="margin:14px 0 2px;font-size:17px;font-weight:bold;color:#17130c">${esc(t.firstName)} ${esc(t.lastName)}</p>
+<p style="margin:0;font-family:Consolas,Menlo,monospace;font-size:13px;letter-spacing:1px;color:#7a7263">${esc(t.passCode)}</p>
+</td></tr></table>
+<p style="margin:14px 0 0;text-align:center;font-size:13px;color:#7a7263">Téléchargez le QR Code joint et présentez-le à l’entrée. Il est personnel et valable pour une personne.</p>
+${link ? button(link, 'Voir mon billet en ligne') : ''}
+${
+  event.directions?.length
+    ? `<h2 style="margin:28px 0 8px;${SERIF};font-size:19px;color:#17130c">Comment venir</h2><ol style="margin:0;padding-left:20px;font-size:14px;color:#4a4436">${event.directions.map((d) => `<li style="margin-bottom:6px">${esc(d)}</li>`).join('')}</ol>`
+    : ''
+}
+<p style="margin:28px 0 0;text-align:center;${SERIF};font-style:italic;font-size:22px;color:#96702a">Ne viens pas seul(e) !</p>`,
+      footer: [event.phonePrimary, event.phoneSecondary].some(Boolean)
+        ? `Une question ? Appelez le ${[event.phonePrimary, event.phoneSecondary].filter(Boolean).map((p) => esc(String(p))).join(' ou le ')}`
+        : 'SpiritGrowth',
+    }),
     attachments: [
       { filename, content: qr, contentType: 'image/png' },
       { filename: `apercu-${filename}`, content: qr, contentType: 'image/png', cid: 'qr', contentDisposition: 'inline' },
@@ -143,10 +201,20 @@ export async function sendAccessEmail(a: {
       '',
       'Un nouvel envoi remplace ce mot de passe. Ne le partagez pas.',
     ].join('\n'),
-    html: layout(`<p>Bonjour ${esc(a.fullName)},</p>
-<p>Voici vos accès à l’administration SpiritGrowth.</p>
-<p>E-mail : <b>${esc(a.to)}</b><br>Mot de passe : <b style="font-family:monospace;font-size:17px">${esc(a.password)}</b></p>
-${url ? `<p><a href="${esc(url)}" style="color:#f0d9a3">Se connecter</a></p>` : ''}
-<p style="color:#bcb09a;font-size:13px">Un nouvel envoi remplace ce mot de passe. Ne le partagez pas.</p>`),
+    html: layout({
+      preheader: 'Vos identifiants pour l’espace d’administration SpiritGrowth.',
+      content: `<p style="margin:0 0 4px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#96702a">Espace d’administration</p>
+<h1 style="margin:0 0 20px;${SERIF};font-size:28px;line-height:1.25;color:#17130c">Vos accès sont prêts</h1>
+<p style="margin:0 0 20px">Bonjour <b>${esc(a.fullName)}</b>,<br>Un compte vous permet désormais d’accéder à l’administration SpiritGrowth. Voici vos identifiants :</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fdfbf6;border:1px solid #e6dfcf;border-radius:12px"><tr><td style="padding:20px 22px">
+<p style="margin:0;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#96702a">Adresse e-mail</p>
+<p style="margin:2px 0 16px;font-size:15px;font-weight:bold;color:#17130c">${esc(a.to)}</p>
+<p style="margin:0;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#96702a">Mot de passe</p>
+<p style="margin:6px 0 0"><span style="display:inline-block;background:#17130c;color:#f0d9a3;border-radius:8px;padding:10px 16px;font-family:Consolas,Menlo,monospace;font-size:19px;letter-spacing:2px">${esc(a.password)}</span></p>
+</td></tr></table>
+${url ? button(url, 'Se connecter') : ''}
+<p style="margin:0;padding:14px 16px;border-left:3px solid #d8b66e;background:#faf8f3;font-size:13px;color:#4a4436"><b>Pour votre sécurité :</b> ne transmettez ce mot de passe à personne. Chaque nouvel envoi le remplace. Si vous n’attendiez pas ce message, prévenez l’équipe SpiritGrowth.</p>`,
+      footer: 'Message automatique de SpiritGrowth.',
+    }),
   });
 }
