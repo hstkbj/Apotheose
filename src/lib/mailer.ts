@@ -117,8 +117,9 @@ interface TicketEmail {
   };
 }
 
-export async function sendTicketEmail(t: TicketEmail): Promise<boolean> {
-  if (!isMailConfigured()) return (await send({})) === null;
+/** Retourne null si le billet est parti, sinon la raison de l'échec. */
+export async function sendTicketEmail(t: TicketEmail): Promise<string | null> {
+  if (!isMailConfigured()) return send({});
   const { event } = t;
   const date = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'full', timeZone: 'UTC' }).format(
     new Date(`${event.eventDate}T12:00:00Z`),
@@ -130,7 +131,7 @@ export async function sendTicketEmail(t: TicketEmail): Promise<boolean> {
   const link = base ? `${base}/confirmation/${t.token}` : '';
   const filename = `qr-${t.passCode.toLowerCase()}.png`;
 
-  const failure = await send({
+  return send({
     to: t.to,
     subject: `Votre QR Code — ${event.title}, ${date}`,
     text: [
@@ -178,7 +179,6 @@ ${
       { filename: `apercu-${filename}`, content: qr, contentType: 'image/png', cid: 'qr', contentDisposition: 'inline' },
     ],
   });
-  return failure === null;
 }
 
 export async function sendAccessEmail(a: {

@@ -248,14 +248,14 @@ export async function createApp() {
         .returning();
 
       // Attendu avant de répondre : sur Vercel, un envoi en arrière-plan serait interrompu
-      const emailSent = await sendTicketEmail({
+      const emailSent = !(await sendTicketEmail({
         to: created.email,
         firstName: created.firstName,
         lastName: created.lastName,
         passCode: created.passCode,
         token: qrToken,
         event,
-      });
+      }));
 
       res.status(201).json({
         emailSent,
@@ -955,6 +955,56 @@ export async function createApp() {
   );
 
   app.post(
+    '/api/admin/guests/:id/send-ticket',
+    requireAuth,
+    requireProfile('staff'),
+    async (req: AuthRequest, res: Response) => {
+      const id = String(req.params['id'] || '');
+      if (!isUuid(id)) {
+        res.status(400).json({ error: 'Identifiant invité invalide.' });
+        return;
+      }
+
+      try {
+        const [row] = await db
+          .select({ guest: guests, event: events })
+          .from(guests)
+          .innerJoin(events, eq(guests.eventId, events.id))
+          .where(eq(guests.id, id))
+          .limit(1);
+
+        if (!row) {
+          res.status(404).json({ error: 'Invité introuvable.' });
+          return;
+        }
+        const { guest, event } = row;
+        if (!guest.email) {
+          res.status(400).json({ error: 'Cet invité n’a pas d’adresse e-mail.' });
+          return;
+        }
+
+        // Même QR Code qu'à l'inscription : un billet déjà téléchargé reste valable
+        const failure = await sendTicketEmail({
+          to: guest.email,
+          firstName: guest.firstName,
+          lastName: guest.lastName,
+          passCode: guest.passCode,
+          token: guest.qrToken,
+          event,
+        });
+        if (failure) {
+          res.status(502).json({ error: `L’e-mail n’est pas parti. ${failure}` });
+          return;
+        }
+        res.json({ emailSent: true });
+      } catch (error) {
+        console.error('Send ticket failed:', error);
+        res.status(500).json({ error: 'Impossible d’envoyer le billet.' });
+      }
+    },
+  );
+
+  app.post(
     '/api/admin/guests',
     requireAuth,
     requireProfile('staff'),
@@ -1030,14 +1080,14 @@ export async function createApp() {
         });
 
         const emailSent = created.email
-          ? await sendTicketEmail({
+          ? !(await sendTicketEmail({
               to: created.email,
               firstName: created.firstName,
               lastName: created.lastName,
               passCode: created.passCode,
               token: qrToken,
               event,
-            })
+            }))
           : false;
 
         res.status(201).json({
