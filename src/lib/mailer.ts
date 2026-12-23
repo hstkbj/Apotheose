@@ -37,20 +37,38 @@ ${body}
 </div></div>`;
 }
 
-async function send(options: SendMailOptions): Promise<boolean> {
+/** Traduit l'erreur SMTP en explication, suivie du message exact du serveur. */
+function describeError(error: unknown): string {
+  const e = error as { code?: string; message?: string };
+  const hints: Record<string, string> = {
+    EAUTH: 'Identifiants refusés : vérifiez SMTP_USER et SMTP_PASSWORD (Gmail exige un mot de passe d’application).',
+    EDNS: 'Serveur introuvable : vérifiez SMTP_HOST.',
+    ETIMEDOUT: 'Le serveur e-mail ne répond pas : vérifiez SMTP_HOST et SMTP_PORT.',
+    ESOCKET: 'Connexion impossible : vérifiez SMTP_HOST et SMTP_PORT (465 ou 587).',
+    EENVELOPE: 'Adresse refusée : vérifiez MAIL_FROM et l’adresse du destinataire.',
+  };
+  const hint = hints[e.code ?? ''] ?? 'Échec de l’envoi.';
+  return `${hint} Détail : ${e.code ? `${e.code} - ` : ''}${e.message ?? String(error)}`;
+}
+
+/** Retourne null si l'e-mail est parti, sinon la raison de l'échec. */
+async function send(options: SendMailOptions): Promise<string | null> {
   if (!isMailConfigured()) {
-    console.warn('E-mail non envoyé : variables SMTP_* manquantes.');
-    return false;
+    const missing = ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASSWORD'].filter((name) => !process.env[name]);
+    const reason = `Variables manquantes sur le serveur : ${missing.join(', ')}.`;
+    console.warn(reason);
+    return reason;
   }
   try {
     await transport().sendMail({
       from: process.env['MAIL_FROM'] || process.env['SMTP_USER'],
       ...options,
     });
-    return true;
+    return null;
   } catch (error) {
-    console.error('Envoi e-mail échoué:', error instanceof Error ? error.message : error);
-    return false;
+    const reason = describeError(error);
+    console.error('Envoi e-mail échoué:', reason);
+    return reason;
   }
 }
 
@@ -64,7 +82,7 @@ interface TicketEmail {
 }
 
 export async function sendTicketEmail(t: TicketEmail): Promise<boolean> {
-  if (!isMailConfigured()) return send({});
+  if (!isMailConfigured()) return (await send({})) === null;
   const { event } = t;
   const date = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'full', timeZone: 'UTC' }).format(
     new Date(`${event.eventDate}T12:00:00Z`),
@@ -76,7 +94,7 @@ export async function sendTicketEmail(t: TicketEmail): Promise<boolean> {
   const link = base ? `${base}/confirmation/${t.token}` : '';
   const filename = `qr-${t.passCode.toLowerCase()}.png`;
 
-  return send({
+  const failure = await send({
     to: t.to,
     subject: `Votre QR Code — ${event.title}, ${date}`,
     text: [
@@ -102,9 +120,14 @@ ${link ? `<p><a href="${esc(link)}" style="color:#f0d9a3">Voir mon billet en lig
       { filename: `apercu-${filename}`, content: qr, contentType: 'image/png', cid: 'qr', contentDisposition: 'inline' },
     ],
   });
+  return failure === null;
 }
 
-export async function sendAccessEmail(a: { to: string; fullName: string; password: string }): Promise<boolean> {
+export async function sendAccessEmail(a: {
+  to: string;
+  fullName: string;
+  password: string;
+}): Promise<string | null> {
   const base = siteUrl();
   const url = base ? `${base}/admin` : '';
   return send({
