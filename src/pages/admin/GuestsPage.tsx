@@ -11,6 +11,7 @@ import {
   ChevronLeft,
   ChevronRight,
   CheckCircle2,
+  Mail,
 } from 'lucide-react';
 import { AdminLayout } from '../../components/AdminLayout.tsx';
 import { QrPassCard } from '../../components/QrPassCard.tsx';
@@ -178,6 +179,32 @@ export function GuestsPage() {
       }
     } catch {
       toastError('Erreur réseau');
+    }
+  };
+
+  const [sendingId, setSendingId] = useState<string | null>(null);
+
+  const handleSendTicket = async (guest: AdminGuestRow) => {
+    const ok = await confirmAction({
+      title: 'Envoyer le billet par e-mail ?',
+      text: `${guest.firstName} ${guest.lastName} recevra son QR Code à l’adresse ${guest.email}.`,
+      confirmText: 'Envoyer',
+    });
+    if (!ok) return;
+
+    setSendingId(guest.id);
+    try {
+      const res = await authFetch(`/api/admin/guests/${guest.id}/send-ticket`, { method: 'POST' });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toastError('Envoi impossible', data.error);
+        return;
+      }
+      toastSuccess('Billet envoyé');
+    } catch {
+      toastError('Erreur réseau');
+    } finally {
+      setSendingId(null);
     }
   };
 
@@ -431,6 +458,16 @@ export function GuestsPage() {
                             className="p-2 rounded-lg text-[#BCB09A] hover:text-[#F0D9A3] hover:bg-[#17130C]"
                           >
                             <Eye className="w-4 h-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => void handleSendTicket(g)}
+                            disabled={!g.email || sendingId !== null}
+                            title={g.email ? 'Envoyer le billet par e-mail' : 'Aucune adresse e-mail'}
+                            aria-label="Envoyer le billet par e-mail"
+                            className="p-2 rounded-lg text-[#BCB09A] hover:text-[#F0D9A3] hover:bg-[#17130C] disabled:opacity-30 disabled:cursor-not-allowed"
+                          >
+                            <Mail className={`w-4 h-4 ${sendingId === g.id ? 'animate-pulse' : ''}`} />
                           </button>
                           {g.attendanceStatus !== 'present' && (
                             <button
